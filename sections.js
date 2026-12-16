@@ -9,22 +9,38 @@ const SECTIONS = {
       </div>
 
       <div class="card">
-        <h3>Step 1: Greet &amp; Ask What They Need</h3>
+        <h3>Step 1: Greet &amp; Identify WHY They Visited (All 13 Possible Reasons!)</h3>
         <div class="script-box">
-          <span class="script-label">Say This (Corex Spiel)</span>
+          <span class="script-label">Say This First (Corex Spiel)</span>
           <div class="script-quote">"Good day po. Welcome to HPD (Branch Name)! Ano po ang maitutulong ko sa inyo?"</div>
           <div class="script-quote">"Ano po ang kailangan nila? Ano pong tests ang ipagagawa nila?"</div>
           <small><strong>Body Language:</strong> Eye contact, warm smile, open palm when pointing, calm voice.</small>
         </div>
-        <p><strong>If they say they are from a COMPANY (Corporate), ask 2 quick questions:</strong></p>
-        <div class="script-box">
-          <div class="script-quote">1. "Good Morning, verify ko lang po kung anong company po kayo?"</div>
-          <div class="script-quote">2. "Confirm ko lang din po kung papasok pa lang kayo ng company or nagwowork na sa company?"</div>
-          <small><em>Easy trick:</em> Papasok pa lang = <strong>PEME</strong> (Pre-Employment) &bull; Nagwowork na = <strong>APE</strong> (Annual Physical Exam).</small>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reason for Visit</th><th>What to Ask / Check Immediately</th><th>Where They Go</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Walk-In (Lab / Imaging / Drug Test)</strong></td><td>Ask if they have a Doctor's Request; check fasting/LMP; if Cash, ask for Senior/PWD/Pag-IBIG 5% ID.</td><td><code>R0344</code> or <code>S1815</code> &rarr; Encoding</td></tr>
+              <tr><td><strong>2. Doctor's Clinic</strong></td><td>Consultation (Inhouse GP), <strong>PE</strong> (Medical), <strong>FME</strong> (Insurance), Pap Smear, PPD/Vaccines, Paternity DNA, or Specialist.</td><td><code>R0344</code> / <code>S1815</code> &rarr; Encoding</td></tr>
+              <tr><td><strong>3. HMO / Insurance</strong></td><td>Ask if <strong>For Approval</strong> (need HMO Card + ID + accredited MD req w/ DX) or <strong>With Approved LOA</strong> (ID + LOA tagged to branch).</td><td>For Approval: <code>H0817</code><br/>Approved: <code>R0344</code>/<code>S1815</code></td></tr>
+              <tr><td><strong>4. Corporate (APE / PEME / ECU / DT)</strong></td><td>Ask: <em>"Anong company po kayo?"</em> &amp; <em>"Papasok pa lang (PEME) or nagwowork na (APE)?"</em> Also check if <strong>Mission Walk-In (<code>MISWI</code>)</strong> finishing an on-site test.</td><td><code>C0097</code> &rarr; Encoding</td></tr>
+              <tr><td><strong>5. Corporate HMO</strong></td><td>Has an HMO LOA specifically for their company's PEME/APE/ECU.</td><td><code>C0097</code> &rarr; Encoding</td></tr>
+              <tr><td><strong>6. STAT (Rush / Urgent) Request</strong></td><td>Ask 3 questions: <em>"Anong test?", "Para saan?", "Anong oras kailangan?"</em> Check Lab Test Info (Running +50% vs Non-Running +100% + Lab Mgr approval).</td><td>Priority &rarr; Encoding</td></tr>
+              <tr><td><strong>7. Additional Test (<code>ADDL</code>)</strong></td><td>Returning before/after extraction to add a test. Check if same tube (Dependent) or needs new extraction.</td><td>Encoding (<code>ADDL TO lab no.</code>)</td></tr>
+              <tr><td><strong>8. Specimen Brought In (Human or Pet)</strong></td><td>Dropping off urine, stool, semen, or <strong>Animal/Pet specimen</strong> (<code>HACHIKO-DOG</code>). Check container &amp; time limits (30m mushy / 1h formed stool).</td><td><code>V0982</code> (Others) &rarr; Encoding</td></tr>
+              <tr><td><strong>9. Price / Prep / Previous Record Inquiry</strong></td><td>Not testing yet — asking prices, promos, preparations, schedules, or checking old records (<code>2, 5, 8</code> in Web LIS).</td><td>Answer at Queuing ("Info Center")</td></tr>
+              <tr><td><strong>10. Scheduled Imaging Appointment</strong></td><td>Returning for a scheduled UTZ, 2D-Echo, CT Scan, Mammography, Sleep Test, Treadmill, etc.</td><td><code>V0982</code> (Others) &rarr; Encoding</td></tr>
+              <tr><td><strong>11. VIP / Clinical Trial / Send In</strong></td><td>Endorsed by Sales/mgmt as VIP/Artista, Clinical Trial (photo exempt!), or hospital/rep Send-In.</td><td><code>V0982</code> (Others) &rarr; Encoding</td></tr>
+              <tr><td><strong>12. Claiming Results</strong></td><td>Say: <em>"For claiming results? May I borrow your receipt please?"</em> Check IDs (+ Auth Letter if Rep).</td><td>Direct to <strong>Station 4: Releasing</strong></td></tr>
+              <tr><td><strong>13. Refund Request</strong></td><td>Strictly discouraged; if insisting, needs Management Approval + Service Invoice (or Affidavit of Loss) + Order Slip + Handwritten Letter.</td><td>Cashier / Supervisor</td></tr>
+            </tbody>
+          </table>
         </div>
-        <p><strong>If they say it's URGENT / RUSH (STAT), ask 3 quick questions:</strong></p>
-        <div class="script-box">
-          <div class="script-quote">1. "Anong pong test ang gagawin?" &bull; 2. "Para saan po ito gagamitin?" &bull; 3. "Anong oras po kailangan ang result?"</div>
+
+        <div class="callout">
+          <strong>Corex De-Escalation (When patient avoids confrontation / is very apologetic):</strong><br/>
+          &bull; <em>Be gentle and patient</em> &rarr; Calm tone of voice &bull; <em>Focus on working together and support</em> &rarr; Gentle touch &bull; <em>Provide reassurance</em> &rarr; Open, relaxed posture.
         </div>
       </div>
 
