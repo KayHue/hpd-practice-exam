@@ -3,179 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HPD Day 1 Practice Exam — Patient Type &amp; Source</title>
+  <title>HPD CCS Training Mastery Hub — Queuing, Encoding, Cashiering, Releasing &amp; Portals</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
+    <div class="topbar-left">
+      <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="Toggle navigation">&#9776;</button>
       <div class="brand">
         <div class="brand-badge">HP</div>
         <div>
-          <h1>Hi-Precision Diagnostics — Practice Exam</h1>
-          <p class="subtitle">CCS Foundation Training (Day 1): Patient Type &amp; Source Organization</p>
+          <h1>Hi-Precision Diagnostics — CCS Complete Process Guide</h1>
+          <p class="subtitle">Queuing &bull; Web LIS Encoding &bull; Websites &amp; Portals &bull; Cashiering (BNC) &bull; Releasing &bull; Practice Exam</p>
         </div>
       </div>
-      <div class="topbar-actions">
-        <button id="toggleGuideBtn" class="btn btn-outline" type="button">Quick Reference</button>
-        <button id="shuffleBtn" class="btn btn-outline" type="button">Shuffle All</button>
-        <button id="resetBtn" class="btn btn-outline" type="button">Reset All</button>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="globalSearch" type="search" placeholder="Search rule, script, code, portal..." autocomplete="off" />
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Exam / Section Selector -->
-    <section class="exam-switcher card">
-      <label for="examTopicSelect" class="exam-switcher-label">Select Practice Exam:</label>
-      <select id="examTopicSelect" class="exam-topic-select">
-        <option value="patient_type">Practice Exam for Patient Type and Source Organization (80 items)</option>
-        <option value="quiz1">Quiz 1 — Day 1: Branches, Forms, Queuing, Web LIS &amp; Lab/Imaging Tests (100 items)</option>
-        <option value="day2">Day 2 Quiz — STAT, Additional Tests, HMO/Corporate, LOA &amp; BNC (150 items)</option>
-        <option value="simulator">Interactive HPD Simulator — Try It! (Web LIS, STAT/Add'l, LOA, BNC)</option>
-      </select>
-    </section>
+  <div class="app-shell">
+    <nav id="sidebar" class="sidebar" aria-label="Training Sections">
+      <div class="nav-group-title">Training Sections</div>
+      <button class="nav-item active" data-section="overview" type="button">
+        <span class="nav-num">1</span>
+        <span>End-to-End Workflow &amp; Basics</span>
+      </button>
+      <button class="nav-item" data-section="queuing" type="button">
+        <span class="nav-num">2</span>
+        <span>Queuing Process &amp; Scripts</span>
+      </button>
+      <button class="nav-item" data-section="websites" type="button">
+        <span class="nav-num">3</span>
+        <span>Websites, Portals &amp; Systems</span>
+      </button>
+      <button class="nav-item" data-section="encoding" type="button">
+        <span class="nav-num">4</span>
+        <span>Encoding Process (Web LIS)</span>
+      </button>
+      <button class="nav-item" data-section="cashiering" type="button">
+        <span class="nav-num">5</span>
+        <span>Cashiering &amp; Billing (BNC)</span>
+      </button>
+      <button class="nav-item" data-section="releasing" type="button">
+        <span class="nav-num">6</span>
+        <span>Releasing &amp; Test Preps</span>
+      </button>
+      <button class="nav-item" data-section="practice" type="button">
+        <span class="nav-num">7</span>
+        <span>Interactive Practice &amp; Drills</span>
+      </button>
 
-    <!-- Control & Score Bar -->
-    <section class="status-bar card">
-      <div class="mode-switch">
-        <span class="label">Mode:</span>
-        <label class="radio-pill">
-          <input type="radio" name="examMode" value="practice" checked />
-          <span>Practice (Instant Check)</span>
-        </label>
-        <label class="radio-pill">
-          <input type="radio" name="examMode" value="exam" />
-          <span>Exam (Submit All)</span>
-        </label>
+      <div class="nav-footer-card">
+        <strong>Quick Shortcut Keys</strong>
+        <ul>
+          <li><code>Alt + 165</code> &rarr; &Ntilde; (Enye)</li>
+          <li><code>F1</code> &rarr; BNC Cashier</li>
+          <li><code>F6</code> &rarr; LOA Checking</li>
+          <li><code>F12</code> &rarr; Change Cash</li>
+        </ul>
       </div>
+    </nav>
 
-      <div class="progress-stats">
-        <div class="stat">
-          <span class="stat-label">Answered</span>
-          <span id="answeredCount" class="stat-value">0 / 80</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Score</span>
-          <span id="scoreCount" class="stat-value">—</span>
-        </div>
-        <div class="filter-group">
-          <label for="filterSelect" class="sr-only">Filter questions</label>
-          <select id="filterSelect" class="select-sm">
-            <option value="all">Show: All (80)</option>
-            <option value="unanswered">Show: Unanswered</option>
-            <option value="incorrect">Show: Incorrect Only</option>
-          </select>
-        </div>
-      </div>
-    </section>
+    <main id="mainContent" class="main-content">
+      <div id="searchResultsBanner" class="search-banner hidden"></div>
+      <div id="sectionContainer"></div>
+    </main>
+  </div>
 
-    <!-- Exam Summary Banner (shown after Submit Exam or when all checked) -->
-    <section id="examResultBanner" class="result-banner card hidden" aria-live="polite"></section>
-
-    <!-- Scenarios List -->
-    <section id="scenariosContainer" class="scenarios-list"></section>
-
-    <!-- Bottom Submit Bar for Exam Mode -->
-    <section id="examSubmitBar" class="exam-submit-bar card hidden">
-      <div class="exam-submit-info">
-        <strong id="examReadyText">Complete all 80 scenarios, then submit to grade.</strong>
-        <span class="muted">You can review every explanation after submitting.</span>
-      </div>
-      <button id="submitExamBtn" class="btn btn-primary btn-lg" type="button">Submit Exam (Grade All 80)</button>
-    </section>
-  </main>
-
-  <!-- Quick Reference Drawer / Modal -->
-  <aside id="guideModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
-    <div class="modal-backdrop" id="guideBackdrop"></div>
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="guideTitle">HPD Day 1 — Patient Type &amp; Source Reference</h2>
-        <button id="closeGuideBtn" class="btn-icon" type="button" aria-label="Close reference">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="guide-section">
-          <h3>1. WALK-IN (Personal tests, personal pay)</h3>
-          <ul>
-            <li><strong>DOCTORS REFERRAL</strong>: Used when the patient has a doctor's request AND the referring doctor is <strong>TAGGED</strong> in the system.</li>
-            <li><strong>REFERRAL</strong>: Used when:
-              <ul>
-                <li>Patient <strong>DOES NOT HAVE</strong> a referring doctor</li>
-                <li>Patient's referring doctor is <strong>NOT YET TAGGED</strong> in the system (encode doctor's name in Remarks)</li>
-                <li>Patient <strong>PREFERS NOT TO ENCODE</strong> clinician's name</li>
-              </ul>
-            </li>
-          </ul>
-          <table class="guide-table">
-            <thead>
-              <tr>
-                <th>Walk-In Subtype</th>
-                <th>REFERRAL (No Request / Not Tagged)</th>
-                <th>DOCTORS REFERRAL (Tagged Doctor)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Regular (0–59 yrs)</td>
-                <td><code>REFERRAL</code></td>
-                <td><code>DOCTORS REFERRAL (WI)</code></td>
-              </tr>
-              <tr>
-                <td>Senior (60+ / PH Senior ID)</td>
-                <td><code>REFERRAL (SENIOR)</code></td>
-                <td><code>DOCTORS REFERRAL (WI-SENIOR)</code></td>
-              </tr>
-              <tr>
-                <td>PWD (Valid 3–5 yrs ID / Apparent)</td>
-                <td><code>REFERRAL (PWD)</code></td>
-                <td><code>DOCTORS REFERRAL (PWD)</code></td>
-              </tr>
-              <tr>
-                <td>Member (e.g. Pag-IBIG Loyalty)</td>
-                <td><code>REFERRAL (MEMBER)</code></td>
-                <td><code>DOCTORS REFERRAL (MEMBER)</code></td>
-              </tr>
-              <tr>
-                <td>Animal (by specimen)</td>
-                <td><code>REFERRAL (ANIMAL)</code></td>
-                <td><code>DOCTORS REFERRAL (WI-ANIMAL)</code></td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="guide-note"><strong>Senior + PWD rule:</strong> If a patient is Senior (e.g. 73 yrs old) AND has a PWD card, <strong>Senior</strong> is used (e.g. <code>DOCTORS REFERRAL (WI-SENIOR)</code>). Also, a patient paying for their own pre-employment tests without company HR endorsement is still <strong>WALK-IN</strong>.</p>
-        </div>
-
-        <div class="guide-section">
-          <h3>2. HMO / INSURANCE</h3>
-          <ul>
-            <li><strong>Source:</strong> Name of HMO / Insurance provider (e.g. <code>MAXICARE</code>, <code>MAXICARE (SENIOR)</code>, <code>INTELLICARE (ASALUS)</code>, <code>INTELLICARE (ASALUS) PWD</code>, <code>INTELLICARE (ASALUS) SENIOR</code>, <code>SUNLIFE</code>).</li>
-            <li>HMO = personal tests, payment mode: company/charge. Insurance = company's ordered tests.</li>
-          </ul>
-        </div>
-
-        <div class="guide-section">
-          <h3>3. CORPORATE</h3>
-          <ul>
-            <li><strong>Source:</strong> Name of the Company + exam type: <code>PEME</code> (Pre-Employment Medical Exam, HR only), <code>APE</code> (Annual Physical Exam, online access), <code>ECU</code>, <code>DT</code>.</li>
-            <li><strong>Mission Walk-In (<code>MISWI</code>):</strong> When a patient comes to the branch to submit a sample/complete tests originally done on-site at the company's premises (Mobile On-Site Service / Mission), append <code>- MISWI</code> (e.g. <code>ARLINGTON MEMORIAL CHAPELS INC (APE) - MISWI</code>).</li>
-          </ul>
-        </div>
-
-        <div class="guide-section">
-          <h3>4. CORPORATE HMO</h3>
-          <ul>
-            <li><strong>Source:</strong> Name of the HMO and Company (e.g. <code>MAXICARE-AFNI PHILIPPINES INC (PEME)</code>, <code>INTELLICARE (ABENSON INC) APE</code>).</li>
-            <li>Used when a patient presents an HMO LOA specifically for their company's PEME, APE, or ECU.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </aside>
-
-  <script src="quiz1.js"></script>
-  <script src="day2_quiz.js"></script>
-  <script src="simulator.js"></script>
+  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
