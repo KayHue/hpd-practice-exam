@@ -2,7 +2,10 @@ const state = {
   activeSection: "overview",
   drillFilter: "all",
   drillAnswers: {}, // { [id]: { choice: string, checked: boolean } }
-  searchQuery: ""
+  searchQuery: "",
+  animScenarioIdx: 0,
+  animStepIdx: 0,
+  animTimer: null
 };
 
 const sidebar = document.getElementById("sidebar");
@@ -39,6 +42,14 @@ menuToggleBtn.addEventListener("click", () => {
 });
 
 function renderSection() {
+  if (state.animTimer) {
+    clearInterval(state.animTimer);
+    state.animTimer = null;
+  }
+  if (state.activeSection === "animated") {
+    renderAnimatedSection();
+    return;
+  }
   if (state.activeSection === "practice") {
     renderPracticeSection();
     return;
@@ -54,6 +65,158 @@ function renderSection() {
     </div>
     ${sec.html}
   `;
+}
+
+function renderAnimatedSection() {
+  const scList = typeof ANIMATED_SCENARIOS !== "undefined" ? ANIMATED_SCENARIOS : [];
+  const sc = scList[state.animScenarioIdx] || scList[0];
+  if (!sc) return;
+  if (state.animStepIdx >= sc.steps.length) state.animStepIdx = 0;
+  const step = sc.steps[state.animStepIdx];
+
+  const scenarioOpts = scList
+    .map((s, i) => `<option value="${i}" ${i === state.animScenarioIdx ? "selected" : ""}>${escapeHtml(s.title)}</option>`)
+    .join("");
+
+  const pillsHtml = sc.steps
+    .map((st, i) => `<button type="button" class="step-pill ${i === state.animStepIdx ? "active" : ""}" data-step="${i}">Step ${i + 1}: ${escapeHtml(st.counterLabel)}</button>`)
+    .join("");
+
+  const detailsHtml = step.details.map((d) => `<li>${escapeHtml(d)}</li>`).join("");
+
+  // SVG coordinates for the 4 desks: 115, 295, 465, 645
+  const px = step.patientX;
+
+  sectionContainer.innerHTML = `
+    <div class="section-hero">
+      <h2>7. Animated End-to-End Scenarios (Stick-Figure Counter Walkthrough)</h2>
+      <p>Watch the client walk up to each counter from Queuing &rarr; Encoding &rarr; Cashiering &rarr; Releasing so you can process the entire flow visually.</p>
+    </div>
+
+    <div class="card">
+      <div class="practice-toolbar">
+        <div class="field" style="flex:1; min-width:260px;">
+          <label for="animScenarioSelect">Choose End-to-End Scenario (${scList.length} Scenarios)</label>
+          <select id="animScenarioSelect">${scenarioOpts}</select>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:end;">
+          <button type="button" id="animPrevBtn" class="btn btn-secondary">&larr; Prev</button>
+          <button type="button" id="animNextBtn" class="btn btn-primary">Next Step &rarr;</button>
+          <button type="button" id="animPlayBtn" class="btn btn-secondary">${state.animTimer ? "Pause" : "Auto-Play"}</button>
+        </div>
+      </div>
+
+      <p style="margin:6px 0 8px;"><strong>Scenario:</strong> ${escapeHtml(sc.summary)}</p>
+
+      <div class="anim-stage">
+        <svg class="anim-svg" viewBox="0 0 780 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- Floor line -->
+          <line x1="10" y1="185" x2="770" y2="185" stroke="#9eb3ac" stroke-width="3" />
+
+          <!-- 4 Station Desks & Staff Stick Figures -->
+          ${[
+            { x: 145, label: "1. QUEUING" },
+            { x: 325, label: "2. ENCODING" },
+            { x: 495, label: "3. CASHIER" },
+            { x: 675, label: "4. RELEASING" }
+          ]
+            .map((d, idx) => {
+              const isActive = Math.abs(px - (d.x - 30)) < 60 || (sc.steps.length === 3 && idx === 3 && px > 550);
+              return `
+                <g>
+                  <!-- Staff stick figure behind counter -->
+                  <circle cx="${d.x}" cy="112" r="10" fill="#e7f4ef" stroke="#0b6e4f" stroke-width="2.5" />
+                  <line x1="${d.x}" y1="122" x2="${d.x}" y2="152" stroke="#0b6e4f" stroke-width="2.5" />
+                  <line x1="${d.x}" y1="132" x2="${d.x - 14}" y2="144" stroke="#0b6e4f" stroke-width="2.5" />
+                  <line x1="${d.x}" y1="132" x2="${d.x + 14}" y2="144" stroke="#0b6e4f" stroke-width="2.5" />
+                  <!-- Counter desk -->
+                  <rect x="${d.x - 36}" y="146" width="72" height="39" rx="4" fill="${isActive ? "#0b6e4f" : "#6c847d"}" />
+                  <text x="${d.x}" y="170" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${d.label}</text>
+                </g>
+              `;
+            })
+            .join("")}
+
+          <!-- Staff Speech Bubble -->
+          <g transform="translate(${Math.min(Math.max(px - 20, 40), 470)}, 14)">
+            <rect x="0" y="0" width="285" height="44" rx="8" fill="#e7f4ef" stroke="#0b6e4f" stroke-width="1.5" />
+            <text x="10" y="16" font-size="10" font-weight="700" fill="#074e38">CCS STAFF:</text>
+            <text x="10" y="31" font-size="10.5" fill="#182321">${escapeHtml(step.staffBubble.slice(0, 52))}${step.staffBubble.length > 52 ? "..." : ""}</text>
+          </g>
+
+          <!-- Walking Patient Stick Figure -->
+          <g id="stickPatient" class="stick-patient anim-walk-bob" style="transform: translateX(${px}px);">
+            <!-- Patient Speech Bubble -->
+            <g transform="translate(-85, 62)">
+              <rect x="0" y="0" width="175" height="34" rx="7" fill="#fff8e6" stroke="#d99b26" stroke-width="1.5" />
+              <text x="8" y="14" font-size="9.5" font-weight="700" fill="#744c05">PATIENT:</text>
+              <text x="8" y="26" font-size="9.5" fill="#182321">${escapeHtml(step.patientBubble.slice(0, 32))}${step.patientBubble.length > 32 ? "..." : ""}</text>
+            </g>
+            <!-- Head -->
+            <circle cx="0" cy="116" r="11" fill="#fff" stroke="#182321" stroke-width="2.5" />
+            <!-- Body -->
+            <line x1="0" y1="127" x2="0" y2="158" stroke="#182321" stroke-width="2.5" />
+            <!-- Arms -->
+            <line x1="0" y1="136" x2="-13" y2="148" stroke="#182321" stroke-width="2.5" />
+            <line x1="0" y1="136" x2="15" y2="144" stroke="#182321" stroke-width="2.5" />
+            <!-- Legs -->
+            <line x1="0" y1="158" x2="-10" y2="184" stroke="#182321" stroke-width="2.5" />
+            <line x1="0" y1="158" x2="10" y2="184" stroke="#182321" stroke-width="2.5" />
+            <text x="0" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="#182321">CLIENT</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="anim-controls">
+        <div class="anim-step-pills">${pillsHtml}</div>
+      </div>
+
+      <div class="anim-detail-box">
+        <h4>${escapeHtml(step.station)} — ${escapeHtml(step.actionTitle)}</h4>
+        <p><strong>Patient says:</strong> <em>"${escapeHtml(step.patientBubble)}"</em></p>
+        <p><strong>Staff responds:</strong> <em>"${escapeHtml(step.staffBubble)}"</em></p>
+        <ul>${detailsHtml}</ul>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("animScenarioSelect").addEventListener("change", (e) => {
+    state.animScenarioIdx = Number(e.target.value);
+    state.animStepIdx = 0;
+    renderAnimatedSection();
+  });
+
+  document.getElementById("animPrevBtn").addEventListener("click", () => {
+    state.animStepIdx = state.animStepIdx > 0 ? state.animStepIdx - 1 : sc.steps.length - 1;
+    renderAnimatedSection();
+  });
+
+  document.getElementById("animNextBtn").addEventListener("click", () => {
+    state.animStepIdx = (state.animStepIdx + 1) % sc.steps.length;
+    renderAnimatedSection();
+  });
+
+  document.getElementById("animPlayBtn").addEventListener("click", () => {
+    if (state.animTimer) {
+      clearInterval(state.animTimer);
+      state.animTimer = null;
+      renderAnimatedSection();
+      return;
+    }
+    state.animTimer = setInterval(() => {
+      const curSc = ANIMATED_SCENARIOS[state.animScenarioIdx];
+      state.animStepIdx = (state.animStepIdx + 1) % curSc.steps.length;
+      renderAnimatedSection();
+    }, 3500);
+    renderAnimatedSection();
+  });
+
+  sectionContainer.querySelectorAll(".step-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      state.animStepIdx = Number(pill.dataset.step);
+      renderAnimatedSection();
+    });
+  });
 }
 
 function renderPracticeSection() {
@@ -122,7 +285,7 @@ function renderPracticeSection() {
 
   sectionContainer.innerHTML = `
     <div class="section-hero">
-      <h2>7. Interactive Practice &amp; Scenario Drills</h2>
+      <h2>8. Interactive Practice &amp; Scenario Drills</h2>
       <p>Test your mastery of Queuing, Websites &amp; Portals, Web LIS Encoding, Cashiering (BNC), and Releasing.</p>
     </div>
 
