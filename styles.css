@@ -682,6 +682,49 @@ tr:nth-child(even) td {
   flex-wrap: wrap;
 }
 
+/* Detailed Expandable Cards */
+details.detail-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fafcfb;
+  margin: 8px 0;
+  overflow: hidden;
+}
+
+details.detail-box[open] {
+  border-color: var(--hp-green);
+  background: #fff;
+}
+
+details.detail-box summary {
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--hp-green-dark);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+details.detail-box summary::after {
+  content: "+ Expand Details";
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--hp-teal);
+}
+
+details.detail-box[open] summary::after {
+  content: "− Hide";
+}
+
+details.detail-box .detail-body {
+  padding: 10px 14px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
 @media (max-width: 900px) {
   .app-shell {
     grid-template-columns: 1fr;

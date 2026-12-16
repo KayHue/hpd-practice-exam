@@ -42,6 +42,68 @@ const SECTIONS = {
           <strong>Corex De-Escalation (When patient avoids confrontation / is very apologetic):</strong><br/>
           &bull; <em>Be gentle and patient</em> &rarr; Calm tone of voice &bull; <em>Focus on working together and support</em> &rarr; Gentle touch &bull; <em>Provide reassurance</em> &rarr; Open, relaxed posture.
         </div>
+
+        <h4>Click Any Visit Type Below for Exact Step-by-Step Details:</h4>
+        <details class="detail-box">
+          <summary>1–2. Walk-In &amp; Doctor's Clinic (Consultation, PE, FME, Pap Smear, PPD, DNA)</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>Ask:</strong> <em>"Ano pong tests ang ipagagawa nila? May doctor's request po ba?"</em></li>
+              <li><strong>If Cash:</strong> Ask if they have a discount ID: <strong>Senior ID</strong> (60+), <strong>PWD ID</strong> (valid 3–5 yrs; if expired/no ID but apparent disability, ask alternative gov't ID), or <strong>Pag-IBIG Loyalty</strong> (5% Walk-In).</li>
+              <li><strong>Doctor's Clinic Services:</strong> Consultation (Inhouse GP), <strong>PE</strong> (Medical Purposes), <strong>FME</strong> (Insurance only), Pap Smear (Inhouse GP/OB), PPD (for TB) &amp; Vaccines (HP Online Store), Paternity Testing (DNA Special Test), Common medical specialties (Renting doctors).</li>
+              <li><strong>Queue Category:</strong> Regular (0–59) = <code>R0344</code> (Prefix <code>R</code>). Priority (Senior 60+, PWD, Pregnant, Toddler 0–3, Adult w/ toddler) = <code>S1815</code> (Prefix <code>S</code>).</li>
+            </ul>
+          </div>
+        </details>
+        <details class="detail-box">
+          <summary>3. HMO / Insurance (For Approval vs Already Approved LOA)</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>For Approval (<code>H0817</code>, Prefix <code>H</code>):</strong> Patient has HMO card (physical or not), Valid ID, and Test request from an <strong>accredited doctor with diagnosis</strong>. (Approval will be obtained via Veridata/Medlink, HMO Hotline, Provider Portal, or BHA).</li>
+              <li><strong>With Approved LOA (<code>R0344</code> or <code>S1815</code>):</strong> Patient has Valid ID + Valid LOA (valid 2 days + day of approval, 6 requirements) + LOA is <strong>tagged to your branch</strong> (if not tagged to your branch, call HMO provider &amp; get agent's name).</li>
+              <li><strong>Insurance:</strong> Also queues under <code>H0817</code> (e.g., Sun Life, InLife, Pru Life UK).</li>
+            </ul>
+          </div>
+        </details>
+        <details class="detail-box">
+          <summary>4–5. Corporate &amp; Corporate HMO (APE, PEME, ECU, DT, MISWI)</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>Ask 2 Questions:</strong> 1) <em>"Good Morning, verify ko lang po kung anong company po kayo?"</em> 2) <em>"Confirm ko lang din po kung papasok pa lang kayo (PEME) or nagwowork na sa company (APE)?"</em></li>
+              <li><strong>Check:</strong> Open <code>http://io.hpdlab.com:91/JO/JOVIEW</code> to verify Branch, Source, Mode of Payment, Mode of Endorsement (LOA Dashboard, Sales Portal, Email, Google Drive, Referral Form, Voucher).</li>
+              <li><strong>Mission Walk-In (<code>MISWI</code>):</strong> Patient is finishing tests at the branch that were originally started on-site at the company's premises.</li>
+              <li><strong>Queue Category:</strong> <code>C0097</code> (Prefix <code>C</code>).</li>
+            </ul>
+          </div>
+        </details>
+        <details class="detail-box">
+          <summary>6–7. STAT (Rush) &amp; Additional Tests (ADDL)</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>STAT:</strong> Ask 3 questions (<em>Anong test? Para saan? Anong oras kailangan?</em>). Check <code>Lab Test Info</code> (Running Day = +50%, Non-Running Day = +100% + Lab Manager approval). Deliver specimen BEFORE cut-off. Lab TAT: Routine 4h vs STAT 1.5h. Imaging STAT = verify available &amp; willing doctor.</li>
+              <li><strong>Additional Test (<code>ADDL</code>):</strong> Check if sample is <strong>Dependent</strong> (same tube/specimen) or needs <strong>another extraction</strong>. Scenario 3 = stamp <code>ADDL</code> on 1 OS copy. Scenario 4 (different tube) = write new lab no. on PRS/DRS in <strong>RED ballpen</strong>. Always put <code>ADDL TO lab no. ___</code> in Clinical Info.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="detail-box">
+          <summary>8–11. Specimen Brought In (Human/Pet), Inquiries, Imaging Appt, VIP/Clinical Trial/Send-In</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>Specimen Brought In (<code>V0982</code>):</strong> Check container &amp; time limits (Urine: clean leak-proof, after 3 days of mens, Weebag for toddler; Fecalysis: 30 mins mushy/watery, 1 hr formed; Semen: 2–7 days abstinence, pre-weighed wide-mouth). Animal/Pet = <code>HACHIKO-DOG</code> / <code>(OWNER)</code>.</li>
+              <li><strong>Price / Prep / Previous Record Inquiry:</strong> Answer at Queuing ("Info Center"). In Web LIS: for New Patients click New &rarr; Item Description; for Existing Records click <code>2, 5, 8</code> dropdown to view past transactions per date.</li>
+              <li><strong>Imaging Appointment / VIP / Clinical Trial / Send-In (<code>V0982</code>):</strong> Clinical Trial is <strong>exempted from Patient Photo</strong>. Send-In = from hospitals/representatives.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="detail-box">
+          <summary>12–13. Claiming Results &amp; Refund Requests</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>Claiming Results:</strong> Ask <em>"For claiming results? May I borrow your receipt please?"</em> Send directly to <strong>Station 4: Releasing</strong>. Check OR/Routing Slip + Valid ID (+ Signed Auth Letter &amp; PX ID if Rep).</li>
+              <li><strong>Refund Request:</strong> Strictly discouraged. If patient insists, needs <strong>Management Approval</strong> + Service Invoice (or <strong>Affidavit of Loss</strong> if lost) + Order Slip + <strong>Handwritten Refund Request Letter</strong>.</li>
+            </ul>
+          </div>
+        </details>
       </div>
 
       <div class="card">
