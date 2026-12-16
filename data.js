@@ -1,571 +1,328 @@
 const SECTIONS = {
   overview: {
-    heroTitle: "1. End-to-End Workflow, Corex (U.P.P!) & Day 1 Basics",
-    heroDesc: "Complete patient journey, Corex customer experience framework, branch tiers, lab capabilities, upselling rules, medical terms, and 5S.",
+    heroTitle: "Station 1: Welcoming & Queuing Rotation (End-to-End)",
+    heroDesc: "Follow this exact Step 1 to Step 7 playbook when you are assigned to the Welcoming / Queuing / Customer Service counter.",
     html: `
       <div class="card">
-        <h3>Corex — How We Build the HPD Customer Experience: We go <code>U.P.P!</code> (Unify Path Points)</h3>
-        <p><em>"Customers expect seamless, consistent experiences across channels, but internal divisions can create inconsistencies."</em></p>
+        <h3>End-to-End Flow at the Welcoming &amp; Queuing Station</h3>
         <div class="flow-steps">
-          <div class="flow-step">
-            <span class="step-tag">1 &bull; Welcoming</span>
-            <strong>Security / Ambassador / CCS</strong>
-            <p>Greet with eye contact, warm smile, open body posture, relaxed voice.</p>
-          </div>
-          <div class="flow-step">
-            <span class="step-tag">2 &bull; Queuing</span>
-            <strong>Receive &amp; Triage</strong>
-            <p>Clarify tests, prices, preps, discounts, pull up/verify record, generate Queue Number.</p>
-          </div>
-          <div class="flow-step">
-            <span class="step-tag">3 &bull; Encoding &amp; Cashiering</span>
-            <strong>Web LIS &amp; BNC</strong>
-            <p>Call queue number, verify 5-point check, encode Patient Type &amp; Source, collect payment, issue slips.</p>
-          </div>
-          <div class="flow-step">
-            <span class="step-tag">4 &bull; Processing</span>
-            <strong>Phlebotomy &amp; Imaging</strong>
-            <p>Phlebo calls queue number &amp; checks receipt/routing slip; Imaging screens &amp; explains gowning.</p>
-          </div>
-          <div class="flow-step">
-            <span class="step-tag">5 &bull; Releasing</span>
-            <strong>Patient Search &amp; Health Online</strong>
-            <p>Screen receipt &amp; ID/Auth letter, fold &amp; seal confidentially, call patient, log Claimed By &amp; signature.</p>
-          </div>
-          <div class="flow-step">
-            <span class="step-tag">6 &bull; End-of-Shift</span>
-            <strong>BNC &amp; Transmittal</strong>
-            <p>Tally sales in BNC (separate ₱2,000 Change Fund), put in Mesh Bag, tag Transmittals in HPD1.com.</p>
-          </div>
+          <div class="flow-step"><span class="step-tag">Step 1</span><strong>Greet &amp; Welcome</strong><p>Eye contact, warm smile, open posture, Corex greeting.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 2</span><strong>Identify Purpose &amp; Type</strong><p>Walk-In, HMO, Corporate, STAT, or Specimen Drop-off.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 3</span><strong>Check Preps &amp; Upsell</strong><p>Check Lab Test Info, fasting/LMP, offer packages.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 4</span><strong>Ask Payment &amp; IDs</strong><p>Cash? Ask for Senior/PWD/Pag-IBIG 5% ID.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 5</span><strong>Verify Record</strong><p>Pull up in HPD Queuing System (5-Point Check).</p></div>
+          <div class="flow-step"><span class="step-tag">Step 6–7</span><strong>Generate Queue &amp; Direct</strong><p>Select R0344/S1815/H0817/C0097/V0982 &amp; direct to waiting area.</p></div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3>Basic Set-Up, Branches &amp; Lab Tiers</h3>
-          <p><strong>3 Front-Desk Sections:</strong> 1) Queuing/Customer Service, 2) Encoding/Cashiering, 3) Releasing.</p>
-          <ul>
-            <li><strong>Hi-Precision Diagnostics</strong> (76 branches)</li>
-            <li><strong>Hi-Precision Diagnostics Plus</strong> — Advance services, higher prices.</li>
-            <li><strong>Hi-Precision Diagnostics – Metro Cebu</strong> — Capitol Cebu (not affected by MS-PPA).</li>
-          </ul>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Lab Tier</th><th>Capabilities</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>PRIMARY</strong></td><td>Clinical Microscopy (CM), Hematology (HEMA), Serology (SERO)</td></tr>
-                <tr><td><strong>SECONDARY</strong></td><td>Basic Lab + Chemistry (CHEM) <em>(e.g., Las Pi&ntilde;as)</em></td></tr>
-                <tr><td><strong>TERTIARY</strong></td><td>Basic Lab + CHEM + Immunology (IMMUNO), Bacteriology (BACTE), Histopathology (HISTOPATH), Special Test (ST) <em>(e.g., D. Tuazon)</em></td></tr>
-              </tbody>
-            </table>
-          </div>
+      <div class="card">
+        <h3>Step 1 &amp; Step 2: Greet the Patient &amp; Identify Purpose of Visit</h3>
+        <div class="script-box">
+          <span class="script-label">Corex Welcoming &amp; Queuing Spiel (Standard &amp; Guided)</span>
+          <div class="script-quote">"Good day po. Welcome to HPD (Branch Name)!"</div>
+          <div class="script-quote">"Ano po ang maitutulong ko sa inyo? / Ano po ang kailangan nila? Ano pong tests ang ipagagawa nila?"</div>
+          <small><strong>Signals:</strong> Eye contact, warm smile, open body direction, open palm when pointing, relaxed tone of voice.</small>
         </div>
-
-        <div class="card">
-          <h3>8 Types of Services &amp; The 5S Principle</h3>
-          <ol>
-            <li><strong>Clinical Lab</strong> (Primary, Secondary, Tertiary)</li>
-            <li><strong>Drug Testing Lab</strong></li>
-            <li><strong>Imaging:</strong> Most common = <code>X-Ray</code> (bones/lungs), <code>ECG</code> (heart), <code>UTZ</code> (organs) + 2D-Echo, ABPM, Duplex Scans, CT Scan, DVT, Holter, Mammography, Sleep Test, Spirometry, Stress Echo, Treadmill, Uroflowmetry.</li>
-            <li><strong>Doctor's Clinic:</strong> Consultation (Inhouse GP), <strong>PE</strong> (Medical) / <strong>FME</strong> (Insurance), Pap Smear (GP/OB), PPD (TB) &amp; Vaccines (HP Online Store), Paternity DNA (Special Test), Renting doctors.</li>
-            <li><strong>Home Service</strong> &bull; <strong>6. Mobile On-Site</strong> (Mission / <code>MISWI</code>)</li>
-            <li><strong>Send In</strong> (from hospitals/reps) &bull; <strong>8. Send Out</strong> (to other clinics/countries)</li>
-          </ol>
-          <p><strong>5S Principle:</strong> 1. <strong>Sort</strong> (Organization), 2. <strong>Set in Order</strong> (Orderliness), 3. <strong>Shine</strong> (Cleanliness), 4. <strong>Standardize</strong> (Adherence), 5. <strong>Sustain</strong> (Self-Discipline).</p>
-        </div>
+        <ul>
+          <li><strong>If Corporate Patient:</strong> Ask the 2 Corporate Screening Questions:
+            <div class="script-box">
+              <div class="script-quote">"Good Morning, verify ko lang po kung anong company po kayo?"</div>
+              <div class="script-quote">"Confirm ko lang din po kung papasok pa lang kayo ng company or nagwowork na sa company?"</div>
+              <small>Papasok pa lang = <strong>PEME</strong> (Pre-Employment) | Nagwowork na = <strong>APE</strong> (Annual Physical Exam).</small>
+            </div>
+          </li>
+          <li><strong>If STAT (Rush) Request:</strong> Ask the 3 STAT Questions:
+            <div class="script-box">
+              <div class="script-quote">1. "Anong pong test ang gagawin?" &bull; 2. "Para saan po ito gagamitin?" &bull; 3. "Anong oras po kailangan ang result?"</div>
+            </div>
+          </li>
+        </ul>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3>Topic 5: Upselling &amp; Test Packages</h3>
-          <p>Identifying/upselling Test Packages is good for patients visiting for:</p>
-          <ol>
-            <li><strong>Without a doctor's request</strong>, but with knowledge of the specific laboratory test they need.</li>
-            <li><strong>Without a doctor's request</strong>, but has a general health concern.</li>
-            <li><strong>With a doctor's request</strong> that matches the available test package.</li>
-          </ol>
-          <div class="callout warn">
-            <strong>Package Discount Rules:</strong><br/>
-            &bull; Test packages already include a discount.<br/>
-            &bull; Packages are <strong>NOT</strong> eligible for Senior Citizen, PWD, or Pag-IBIG/Loyalty discounts.<br/>
-            &bull; Packages <strong>CAN</strong> be combined with other promos/discounts.<br/>
-            &bull; Exception: <strong>HealthCard / HMO</strong> discounts apply for patients with Diabetes.
-          </div>
-        </div>
+      <div class="card">
+        <h3>Step 3: Check Test Availability, Preparations &amp; Upsell Packages</h3>
+        <ul>
+          <li>Open <code>Web LIS &rarr; Reference &rarr; Lab Test Info</code> to check prices, promos, schedules (Daily vs Non-Running Day), Cut-off, and TAT.</li>
+          <li><strong>Ask LMP if female doing U/A, F/A, or Gyne:</strong> <em>"Ma'am, kailan po ang first at last day ng last menstruation niyo?"</em> (Collect U/A &amp; F/A <strong>after 3 days of last mens / 4th day</strong>).</li>
+          <li><strong>Key Preps:</strong> FBS (8–12h fast, water OK, Gold), Lipid (10–12h fast, Gold), Urinalysis (midstream, Weebag for toddler), Fecalysis (30m mushy / 1h formed), Semen (2–7d abstinence, pre-weighed wide-mouth), Lower UTZ (Full bladder), Upper UTZ (6h NPO), Whole UTZ (Full bladder + 6h NPO).</li>
+          <li><strong>Upselling Packages:</strong> Offer packages if PX has no doctor's request (knows tests or has general concern) OR doctor's request matches a package. <em>Rule:</em> Packages already have a discount (no extra Senior/PWD/Pag-IBIG discount; can combine with promos; HealthCard/HMO discount applies for Diabetes).</li>
+        </ul>
+      </div>
 
-        <div class="card">
-          <h3>Topic 6: Common Medical Terms &amp; Abbreviations</h3>
-          <div class="table-wrap">
-            <table>
-              <tbody>
-                <tr><td><code>U/A</code></td><td>Urinalysis</td><td><code>F/A</code></td><td>Fecalysis</td></tr>
-                <tr><td><code>BUA</code></td><td>Blood Uric Acid</td><td><code>PX</code></td><td>Patient</td></tr>
-                <tr><td><code>LMP</code></td><td>Last Menstrual Period</td><td><code>UTZ</code></td><td>Ultrasound</td></tr>
-                <tr><td><code>F/U</code></td><td>Follow-up</td><td><code>ADDL</code></td><td>Additional</td></tr>
-                <tr><td><code>DX</code></td><td>Diagnosis</td><td><code>AOG</code></td><td>Age of Gestation</td></tr>
-              </tbody>
-            </table>
-          </div>
+      <div class="card">
+        <h3>Step 4 &amp; Step 5: Payment Mode, IDs &amp; Record Verification</h3>
+        <ul>
+          <li><strong>Ask Mode of Payment:</strong> If <strong>CASH</strong>, always ask if they have a discount ID (Senior 60+, PWD valid 3–5 yrs, Pag-IBIG Loyalty 5% Walk-In). <em>If PWD has apparent disability with expired/no PWD ID, ask for an alternative government ID as support.</em></li>
+          <li><strong>Pull Up / Create Record in HPD Queuing System:</strong>
+            <div class="script-box">
+              <div class="script-quote">"May record na po ba tayo sa Hi-Precision?"</div>
+              <div class="script-quote">"Verify lang po namin ang information dito sa form... Ito po ba ang tamang address ninya? Mobile number po?"</div>
+            </div>
+            Perform the <strong>5-Point Check</strong>: Name, Contact #, Birthdate, Address, Middle Name. (Queuing System verifies records across <em>any branch</em>).
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Step 6 &amp; Step 7: Select Queue Category, Generate Queue Number &amp; Direct</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category &amp; Code</th><th>Prefix</th><th>Who Goes Here?</th></tr></thead>
+            <tbody>
+              <tr><td><strong>REGULAR</strong> <code>R0344</code></td><td><code>R</code></td><td>With/without Doctor's Request; Approved HMO LOA (non-priority).</td></tr>
+              <tr><td><strong>SENIOR / PWD</strong> <code>S1815</code></td><td><code>S</code></td><td><span class="badge badge-green">PRIORITY (NUM ONLY)</span> Senior (60+), valid PWD, Pregnant, Infant/Toddler (0–3), Adult w/ infant/toddler, Approved LOA (priority).</td></tr>
+              <tr><td><strong>HMO / INSURANCE</strong> <code>H0817</code></td><td><code>H</code></td><td>HMO card <strong>for approval</strong> (<em>papa-approve pa lang</em>); Under Insurance.</td></tr>
+              <tr><td><strong>CORPORATE</strong> <code>C0097</code></td><td><code>C</code></td><td>APE/PEME under Corporate or Corporate HMO; Sales Portal endorsement; Corporate LOA.</td></tr>
+              <tr><td><strong>OTHERS</strong> <code>V0982</code></td><td>—</td><td>VIP/Artista (Sales/mgmt endorsed), Clinical Trial, Specimen brought in, Appointment for Imaging.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="script-box">
+          <span class="script-label">Corex Handing Queue Number &amp; Next Steps</span>
+          <div class="script-quote">"Ito po ang queue number ninyo at lalabas ito sa monitor. Kapag lumabas na po sa monitor, proceed na lang po kayo sa counter number for payment."</div>
+          <div class="script-quote">"Upo muna po tayo sa waiting area. Pakihintay na lang po na matawag ang encoder or ang inyong queue number sa monitor."</div>
+        </div>
+        <div class="callout">
+          <strong>If Answering Reception Phone:</strong> Answer promptly by the <strong>2nd or 3rd ring</strong>: <em>"Thank you for calling Hi-Precision! This is (First Name), how may I help you?"</em> &rarr; <em>"Is there anything else I can help you with? Thank you for calling Hi-Precision!"</em>
         </div>
       </div>
     `
   },
 
   queuing: {
-    heroTitle: "2. Queuing Process, Corex Spiels & Patient Categories",
-    heroDesc: "Exact Corex service steps, Standard & Guided spiels, body-language signals, and the 5 Queuing Categories.",
+    heroTitle: "Station 2: Encoding Rotation — Web LIS (End-to-End)",
+    heroDesc: "Follow this exact Step 1 to Step 6 playbook when assigned to Encoding: calling the patient, checking portals/LOAs, registering, billing, STAT, and Additional Tests.",
     html: `
       <div class="card">
-        <h3>Corex Service Steps, Spiels &amp; Signals (Welcoming &rarr; Queuing &rarr; Phone)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Section / Step</th><th>Exact Spiels (Standard &amp; Guided)</th><th>Signals</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Welcoming</strong><br/>(Security, Ambassador, CCS)</td>
-                <td>
-                  <strong>STANDARD:</strong> <em>"Good day po. Welcome to HPD (Branch Name)!"</em><br/>
-                  <strong>GUIDED:</strong> <em>"Ano po ang maitutulong ko sa inyo?"</em>
-                </td>
-                <td>Eye contact, Warm smile, Open body direction/position, Relaxed tone of voice</td>
-              </tr>
-              <tr>
-                <td><strong>Queuing: Greet &amp; Identify Purpose</strong></td>
-                <td>
-                  <strong>STANDARD:</strong> <em>"Good day po. Welcome to HPD (Branch Name)!"</em><br/>
-                  <strong>GUIDED:</strong> <em>"Ano po ang kailangan nila?"</em> &rarr; <em>"Ano pong tests ang ipagagawa nila?"</em>
-                </td>
-                <td>Eye contact, Warm smile, Open palm when pointing to info discussed, Relaxed tone</td>
-              </tr>
-              <tr>
-                <td><strong>Queuing: Pull-up &amp; Verify Record</strong></td>
-                <td>
-                  <strong>GUIDED:</strong> <em>"May record na po ba tayo sa Hi-Precision?"</em><br/>
-                  <strong>GUIDED:</strong> <em>"Verify lang po namin ang information dito sa form... Ito po ba ang tamang address ninya? Mobile number po?"</em>
-                </td>
-                <td>Ask Valid ID; 5-Point Check (Name, Contact #, Birthdate, Address, Middle Name)</td>
-              </tr>
-              <tr>
-                <td><strong>Queuing: Generate Queue &amp; Next Steps</strong></td>
-                <td>
-                  <strong>GUIDED:</strong> <em>"Ito po ang queue number ninyo at lalabas ito sa monitor. Kapag lumabas na po sa monitor, proceed na lang po kayo sa counter number for payment."</em><br/>
-                  <strong>GUIDED:</strong> <em>"Upo muna po tayo sa waiting area. Pakihintay na lang po na matawag ang encoder or ang inyong queue number sa monitor."</em>
-                </td>
-                <td>Open palm pointing to monitor &amp; waiting area</td>
-              </tr>
-              <tr>
-                <td><strong>Encoding &amp; Cashiering: Call Patient</strong></td>
-                <td>
-                  <strong>STANDARD:</strong> <em>"Patient (Queue Number), please proceed to the Customer Service Counter ___."</em> &rarr; <em>"Thank you."</em><br/>
-                  <strong>GUIDED:</strong> <em>"Pwede pong mahiram ang mga forms?... Salamat po!"</em>
-                </td>
-                <td>Eye contact, Warm smile, Open palm, Relaxed tone</td>
-              </tr>
-              <tr>
-                <td><strong>Phlebotomy</strong><br/>(Phlebotomists)</td>
-                <td>
-                  <strong>STANDARD:</strong> <em>"Patient (Queue Number), please proceed to the Blood Extraction Counter ___."</em> &rarr; <em>"Good morning/afternoon po, I'm (First Name), your phlebotomist."</em><br/>
-                  <strong>GUIDED:</strong> <em>"Pwede po ba mahiram ang official receipt o routing slip ninyo?"</em> &rarr; Farewell: <em>"Thank you. Ingat po!"</em>
-                </td>
-                <td>Eye contact, Warm smile, Open body direction, Relaxed tone</td>
-              </tr>
-              <tr>
-                <td><strong>Imaging</strong><br/>(Imaging / RadTech)</td>
-                <td>
-                  <strong>STANDARD:</strong> <em>"Good day po. Welcome to Imaging! How may I help you?"</em> &rarr; <em>"Good day po, I'm (First Name), your rad tech/tech."</em><br/>
-                  <strong>GUIDED:</strong> <em>"Anong test po ang ipapagawa?"</em> &rarr; Gowning: <em>"Papasok sa ating dressing room, paki-remove po ng pang-itaas t-shirt and bra, pakisuot po ng gown. Opening ng gown sa likod po."</em>
-                </td>
-                <td>Eye contact, Warm smile, Open palm pointing to stamps to be filled in, Relaxed tone</td>
-              </tr>
-              <tr>
-                <td><strong>Phone Calls</strong><br/>(Reception, Imaging, Lab)</td>
-                <td>
-                  <strong>STANDARD:</strong> <em>"Thank you for calling Hi-Precision! This is (First Name), how may I help you?"</em><br/>
-                  <em>"Is there anything else I can help you with?"</em> &rarr; <em>"Thank you for calling Hi-Precision!"</em>
-                </td>
-                <td><strong>Answer calls promptly, by the 2nd or 3rd ring.</strong> Warm smile, Relaxed tone, Listen attentively.</td>
-              </tr>
-            </tbody>
-          </table>
+        <h3>End-to-End Flow at the Encoding Station</h3>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="step-tag">Step 1</span><strong>Call Queue &amp; Get Forms</strong><p>Call Queue Number, ask for PRS, doctor's request, IDs/LOA.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 2</span><strong>Verify Portals / LOAs</strong><p>Corporate? Check JOVIEW &amp; LOA Dashboard. HMO? Get approval.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 3</span><strong>Search Web LIS</strong><p>Verify PID, Middle Name, Birthdate; check multiple PIDs.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 4</span><strong>Register / Update (1–13)</strong><p>25/23 chars, Alt+165, DPA today, ID#, Photo script.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 5</span><strong>Encode Bill (1–12)</strong><p>Patient Type, Source, Clinician, Clinical Info, Remarks, Tests.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 6</span><strong>STAT / Add'l / Delete</strong><p>Handle rush fees (+50%/+100%), ADDL stamps, or Sup deletion.</p></div>
         </div>
       </div>
 
       <div class="card">
-        <h3>HPD Queuing System — 5 Patient Categories &amp; Codes</h3>
-        <p><strong>Queue Number Prefixes:</strong> <code>R</code> = Regular &bull; <code>S</code> = Special/Senior/PWD &bull; <code>C</code> = Corporate &bull; <code>H</code> = HMO</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Category &amp; Code</th><th>Who Goes Here?</th><th>Queue Rule</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>REGULAR</strong> <code>R0344</code></td><td>With or without Doctor's Request; With <strong>approved LOA</strong> from HMOs (non-priority).</td><td>First-come, first-served</td></tr>
-              <tr><td><strong>SENIOR / PWD</strong> <code>S1815</code></td><td>Senior (60+), valid PWD ID, Pregnant women, Infant/Toddler (0–3 y/o), Adult with infant/toddler, Approved LOA (priority).</td><td><span class="badge badge-green">PRIORITY (NUM ONLY)</span></td></tr>
-              <tr><td><strong>HMO / INSURANCE</strong> <code>H0817</code></td><td>HMO card <strong>for approval</strong> (<em>papa-approve pa lang</em>); Under Insurance.</td><td>HMO approval queue</td></tr>
-              <tr><td><strong>CORPORATE</strong> <code>C0097</code></td><td>APE or PEME under Corporate or Corporate HMO; Sales Portal endorsement; Corporate HMO LOA.</td><td>Corporate queue</td></tr>
-              <tr><td><strong>OTHERS</strong> <code>V0982</code></td><td>VIP / Artista (endorsed by Sales/management), Clinical Trial, Specimen brought in, Appointment for Imaging Procedure.</td><td>Special handling</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Other Essential Screening Scripts</h3>
+        <h3>Step 1: Call the Patient &amp; Collect Documents</h3>
         <div class="script-box">
-          <span class="script-label">Corporate Screening (APE vs PEME)</span>
-          <div class="script-quote">"Good Morning, verify ko lang po kung anong company po kayo?"</div>
-          <div class="script-quote">"Confirm ko lang din po kung papasok pa lang kayo ng company or nagwowork na sa company?"</div>
-        </div>
-        <div class="script-box">
-          <span class="script-label">Last Menstrual Period (LMP)</span>
-          <div class="script-quote">"Ma'am, kailan po ang first at last day ng last menstruation niyo?"</div>
-        </div>
-        <div class="script-box">
-          <span class="script-label">STAT (Rush) 3 Questions</span>
-          <div class="script-quote">1. "Anong pong test ang gagawin?" &bull; 2. "Para saan po ito gagamitin?" &bull; 3. "Anong oras po kailangan ang result?"</div>
-        </div>
-      </div>
-    `
-  },
-
-  websites: {
-    heroTitle: "3. Websites, Portals & Software Systems (Complete Map)",
-    heroDesc: "Every website, portal, and desktop program listed in your Day 1–3 training — what each one is for, exact URLs, and troubleshooting.",
-    html: `
-      <div class="card">
-        <h3>All 9 Systems &amp; Websites You Will Use</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>System / Website</th><th>Access / Where</th><th>What You Use It For</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. HPD Queuing System</strong></td>
-                <td>Frontline Desktop App</td>
-                <td>Triage, verify record (any branch), create new record, generate Queue Number. <em>6 Features:</em> Patient tab, Extraction tab, Reports, Reception monitoring, Extraction monitoring, Queue Generator.</td>
-              </tr>
-              <tr>
-                <td><strong>2. Web LIS</strong></td>
-                <td>Firefox / Chrome</td>
-                <td>Main encoding &amp; lookup: <code>Patient</code>, <code>Orders</code>, <code>Delete Logs</code>, <code>Releasing</code> (views/prints up to 3 mos), <code>Reference</code> (Lab Test Info), <code>Audit Trail</code>, <code>LOA</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>3. LOA Dashboard</strong></td>
-                <td>Inside Web LIS (<code>LOA</code> tab)</td>
-                <td>Check online corporate/HMO endorsements (Status: NEW, Expired, Cancelled, Branch, Package).</td>
-              </tr>
-              <tr>
-                <td><strong>4. Sales Portal / JOVIEW</strong></td>
-                <td><code>http://io.hpdlab.com:91/JO/JOVIEW</code></td>
-                <td>Search company / Job Order (e.g. <code>117519</code>, <code>142905</code>, <code>119583</code>) to see <strong>Branch, Source, Mode of Payment, Mode of Endorsement, Releasing Instructions &amp; Zip Passwords</strong>.</td>
-              </tr>
-              <tr>
-                <td><strong>5. Health Online (All Branches)</strong></td>
-                <td>Browser (Branch Login)</td>
-                <td><strong>Primary program</strong> for generating Lab, Imaging, Special Test, Histopathology, and Microbiology results across all branches (also alternative when Web LIS is down).</td>
-              </tr>
-              <tr>
-                <td><strong>6. Patient Search Program (In Branch)</strong></td>
-                <td>Branch Desktop App (Releasing)</td>
-                <td>Track &amp; release Walk-In/HMO/Home Service results (<code>PICK UP</code>, <code>PARTIAL RELEASE</code>, <code>COMPLETE</code>) and Corporate/Insurance dispatch cut-offs (<code>6AM–10AM</code>, <code>10:01AM–onwards</code>).</td>
-              </tr>
-              <tr>
-                <td><strong>7. Billing &amp; Collection (BNC)</strong></td>
-                <td>Cashier Desktop App</td>
-                <td>End-of-shift tallying, <code>F1</code> Cashier, <code>F6</code> LOA Checking, <code>F12</code> Change Cash, <code>CPM</code> Change Payment Mode, <code>CM</code> Credit Memo.</td>
-              </tr>
-              <tr>
-                <td><strong>8. Help Desk (IT vs Sales)</strong></td>
-                <td>Email / Portal</td>
-                <td><strong>IT Helpdesk:</strong> LOA Dashboard internet down / manual encoding tagging (send Date, Full Name, Lab No.).<br/><strong>Sales Helpdesk:</strong> Patient not found in Sales Portal, Voucher issues, Sales Endorsement issues.</td>
-              </tr>
-              <tr>
-                <td><strong>9. Transmittal Program</strong></td>
-                <td><code>HPD1.com</code> (<code>Transmittal Tab</code>)</td>
-                <td>Create &amp; tag transmittal slips for all hard-copy results/items sent between branches, Main Branch, and clients (<code>New</code>, <code>Picked-Up</code>, <code>Pending</code>, <code>For Delivery</code>, <code>Delivered</code>).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout">
-          <strong>Also used:</strong> <strong>HMO Approval Channels</strong> (1. Veridata/Medlink Terminal, 2. HMO Hotline, 3. HMO Provider's Portal, 4. Branch HMO Program/BHA) &bull; <strong>External Email (Outlook / Thunderbird)</strong> for interbranch results, pending endorsements, and soft-copy dispatching.
+          <span class="script-label">Corex Encoding &amp; Cashiering Spiel</span>
+          <div class="script-quote">"Patient (Queue Number), please proceed to the Customer Service Counter ___." &rarr; "Thank you."</div>
+          <div class="script-quote">"Pwede pong mahiram ang mga forms?... Salamat po!"</div>
         </div>
       </div>
 
       <div class="card">
-        <h3>Web LIS – LOA Dashboard: All 9 Common Issues &amp; Exact Scripts</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Issue in LOA Dashboard</th><th>Action / Who Fixes</th><th>Exact CCS Script / Rule</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>1. Name not found</strong></td><td><span class="badge badge-amber">Client (HR)</span></td><td><em>"Hi Ma'am/Sir! May na-receive po ba kayo na confirmation email? Kung wala po, makisuyo na lang po pa-coordinate kay HR na mag-create ng endorsement sa LOA dashboard para ma-process po natin. Thank You."</em></td></tr>
-              <tr><td><strong>2. Status is 'Expired'</strong></td><td><span class="badge badge-amber">Client (HR)</span></td><td><em>"Hi Ma'am/Sir, expired na po yung endorsement niyo. Kindly request your HR to update the validity date para ma-process po natin. Thank You."</em></td></tr>
-              <tr><td><strong>3. Status is 'Cancelled'</strong></td><td><span class="badge badge-amber">Client (HR)</span></td><td><em>"Hi Ma'am/Sir, cancelled na po yung endorsement niyo. Please inform your HR to create a new one so we can process your transaction. Thank You."</em></td></tr>
-              <tr><td><strong>4. Major Name Mismatch</strong></td><td><span class="badge badge-amber">Client (HR)</span></td><td><em>"Hi Ma'am/Sir, please pa inform lang po si HR niyo po to please correct your name sa endorsement, hindi po kasi matched sa valid ID niyo po para ma-process po natin. Thank You."</em></td></tr>
-              <tr><td><strong>5. Wrong Branch</strong></td><td><span class="badge badge-amber">Client (HR)</span></td><td><em>"Hi Ma'am/Sir! Ang endorsement niyo po ay naka-tag sa ibang branch. Please pa-inform si HR to change the selected branch para makita po namin yung endorsement niyo po. Thank You."</em></td></tr>
-              <tr><td><strong>6. Unclear Tests/Package</strong></td><td><span class="badge badge-amber">Client (HR)</span></td><td><em>"Hi Ma'am/Sir, please pa-verify po sa HR niyo po if package po gagawin or yung individual lang po, meron po kasi naka-note sa remarks (WEBLIS) na test/s lang po pero me naka select sila na package. Thank You."</em></td></tr>
-              <tr><td><strong>7. Wrong DOB / Gender</strong></td><td><span class="badge badge-green">Staff Direct Edit</span></td><td><strong>No need to inform HR.</strong> Staff updates directly in Web LIS based on valid ID presented.</td></tr>
-              <tr><td><strong>8. Minor Typo (1–2 letters)</strong></td><td><span class="badge badge-green">Staff Direct Edit</span></td><td><strong>Proceed with encoding</strong> and correct the name in Web LIS based on valid ID presented.</td></tr>
-              <tr><td><strong>9. Status is 'NEW'</strong></td><td><span class="badge badge-green">Accommodate</span></td><td>Accommodate Early or Past visits when Status is <code>NEW</code>. <span class="badge badge-red">EXCEPTION</span> <strong>142905 Medgrocer – Accenture PEME:</strong> Do NOT accommodate early visits!</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Escalation Matrix by Mode of Endorsement (MOE)</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>MOE</th><th>Controls?</th><th>Sales Helpdesk?</th><th>Escalate To</th></tr></thead>
-              <tbody>
-                <tr><td>LOA Dashboard</td><td>Client</td><td><span class="badge badge-red">No</span></td><td>Client</td></tr>
-                <tr><td>Google Drive</td><td>Client</td><td><span class="badge badge-red">No</span></td><td>Client</td></tr>
-                <tr><td>External Email</td><td>Client</td><td><span class="badge badge-red">No</span></td><td>Client</td></tr>
-                <tr><td>Referral Form</td><td>Client</td><td><span class="badge badge-red">No</span></td><td>Client</td></tr>
-                <tr><td>Voucher (gBRCA, M2BPGi)</td><td>Client</td><td><span class="badge badge-green">Yes</span></td><td>Sales Helpdesk / Account Holder</td></tr>
-                <tr><td>Sales Endorsement</td><td>Sales Encoder</td><td><span class="badge badge-green">Yes</span></td><td>Sales Helpdesk</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Transmittal Program (<code>HPD1.com</code>) — 5 Statuses &amp; Tagging</h3>
-          <ul>
-            <li><strong>New:</strong> Transmittal entry was created.</li>
-            <li><strong>Picked Up:</strong> Messenger picked up item for delivery to Main Branch. <em>(Branches scan Picked Up when messenger gets item; Main Branch scans before handing to messenger coordinator).</em></li>
-            <li><strong>Pending:</strong> Messenger Coordinator received the item/result.</li>
-            <li><strong>For Delivery:</strong> Messenger received item for delivery to recipient.</li>
-            <li><strong>Delivered:</strong> Recipient received item. <em>(Tagged Delivered only upon return of messenger in Main Branch).</em></li>
-          </ul>
-        </div>
-      </div>
-    `
-  },
-
-  encoding: {
-    heroTitle: "4. Encoding Process (Web LIS, Codes, STAT & Additional Tests)",
-    heroDesc: "Step-by-step Web LIS Patient Registration, Customer Bills, Test Code suffixes (_S, _W, A, C, AP, L, P), STAT (+50%/+100%), and Additional Tests.",
-    html: `
-      <div class="card">
-        <h3>Step A: Searching &amp; Verifying Patient Record</h3>
-        <ol>
-          <li>Search by <strong>Patient Name (Surname, First Name)</strong>, <strong>Patient ID</strong> (<code>D0557878</code>), or <strong>Birth Date (MM-DD-YYYY)</strong>.</li>
-          <li><strong>5-Point Check:</strong> Name, Contact #, Birth Date, Address, Middle Name.</li>
-          <li><strong>Multiple PIDs:</strong> No need to select which PID; type <code>PX HAS MULTIPLE PIDs</code> in Remarks.</li>
-          <li><strong>Suffix (Jr., Sr., II):</strong> Enter in <strong>First Name</strong> after given name (Last: <code>DELA CRUZ</code> | First: <code>JUAN JR DE JESUS</code>).</li>
-          <li><strong>Animal / Pet:</strong> Last Name = <code>HACHIKO-DOG</code> | First Name = <code>(JUAN DELA CRUZ)</code>. Leave pet's name blank if unavailable.</li>
-        </ol>
-      </div>
-
-      <div class="card">
-        <h3>Step B: Patient Registration (1–13) &amp; Customer Bills (1–12)</h3>
-        <div class="grid-2">
-          <div>
-            <h4>Patient Registration Highlights</h4>
+        <h3>Step 2: Pre-Encoding Portal &amp; LOA Checks (If Corporate or HMO)</h3>
+        <ul>
+          <li><strong>If Corporate:</strong> Open <strong>Sales Portal</strong> (<code>http://io.hpdlab.com:91/JO/JOVIEW</code>) &rarr; search company &rarr; check <strong>Branch, Source, Mode of Payment, Mode of Endorsement</strong>.
             <ul>
-              <li><strong>Last Name*:</strong> Max <strong>25 chars</strong> (<code>Alt + 165</code> for <code>&Ntilde;</code>).</li>
-              <li><strong>First Name*:</strong> First + Middle (+ Suffix), max <strong>23 chars</strong>.</li>
-              <li><strong>Birthdate*:</strong> <code>MM-DD-YYYY</code> (auto-computes age).</li>
-              <li><strong>Signed DPA*:</strong> Existing patient = <code>USE DATE TODAY</code>.</li>
-              <li><strong>Telephone*:</strong> <code>0</code> or <code>N/A</code> if none.</li>
-              <li><strong>Sr. Citizen ID*:</strong> Appears only for age <strong>60+</strong> (<code>SC#4434</code> &rarr; <code>START WEB CAM</code>).</li>
-              <li><strong>PWD ID:</strong> Encode ID# + Issued Date (<code>#137404-01234567 / ISSUED: 05-12-2021</code>) &rarr; <code>START WEB CAM</code>. (Check 3–5 yr validity; if apparent disability w/ expired/no ID, ask alternative govt ID).</li>
-              <li><strong>ID Codes:</strong> <code>SC</code>, <code>PWD</code>, <code>PP</code> (Passport), <code>LTD</code> (Driver's License), <code>UMID</code>, <code>VIN</code> (Voter's), <code>SSS</code>, <code>PHIC</code>, <code>TIN</code>, <code>PID</code> (Postal), <code>OFW</code>, <code>PRC</code>, <code>PSN</code> (PhilID).</li>
-              <li><strong>HMO Card No.:</strong> <code>MAXICARE: 1168-0110-1234-4321 / HEWL</code>.</li>
-              <li><strong>Patient's Photo:</strong> Inform patient (not ask permission); required for all <strong>except Clinical Trial</strong>.</li>
+              <li><em>LOA Dashboard:</em> Check Status. <code>NEW</code> = accommodate (<strong>EXCEPT 142905 Medgrocer-Accenture PEME: do NOT accommodate early visits</strong>). Wrong DOB/Gender or minor 1–2 letter typo = edit directly in Web LIS. Name not found / Expired / Cancelled / Major mismatch / Wrong branch / Unclear package = refer to HR (Client). Internet down/manual encoding = email <strong>IT Helpdesk</strong> (Date, Full Name, Lab No.).</li>
+              <li><em>Referral Form:</em> Cash = Old/New OK (if incomplete/unavailable, proceed if PX knows Company &amp; Tests and signs PRS/form, scan copy). Charge = <strong>NEW Version ONLY</strong> (incomplete/old = Do Not Proceed; <strong>119583 FEU</strong> uses End Date of range to count 7-day validity).</li>
             </ul>
-          </div>
-          <div>
-            <h4>Customer Bills Highlights</h4>
+          </li>
+          <li><strong>If HMO:</strong>
             <ul>
-              <li><strong>PID / PN:</strong> PID auto-assigned; PN = Queue Number.</li>
-              <li><strong>Patient Type / Source:</strong> Default = <code>Walk-In</code>; Source filters by Patient Type.</li>
-              <li><strong>Clinician's Name:</strong> <code>LAST NAME, GIVEN NAME</code> (e.g. <code>PE, ANGELIQUE</code>).</li>
-              <li><strong>Clinical Info:</strong> <code>LM</code>, <code>LMP</code>, <code>3 DAYS ABSTINENCE</code>, <code>ADDL TO lab no. ___</code>.</li>
-              <li><strong>Remarks:</strong> Walk-In = PX email/address, Dr.'s name (if not tagged); HMO/Corp = Company address, ID Presented.</li>
-              <li><strong>Payment Mode:</strong> Auto-selected by Source.</li>
-              <li><strong>Ref Types:</strong> <code>Cif</code>, <code>Flight No.</code>, <code>Employee ID</code>, <code>GCASH</code>, <code>MAYA QR</code>, <code>STARPAY</code>, <code>ORIGINAL LAB NUMBER</code>.</li>
-              <li><strong>Accounting Ref Num:</strong> <strong>HMO Approval Code</strong>.</li>
+              <li><em>For Approval:</em> Need HMO Card + Valid ID + Accredited Doctor's request w/ diagnosis. Obtain approval via (1) Veridata/Medlink, (2) HMO Hotline, (3) Provider Portal, or (4) Branch HMO Program (BHA). Compute test amount using HMO name as Source. Write Approval Code &amp; Agent Name!</li>
+              <li><em>With Approval:</em> Need Valid ID + Valid LOA (2 days + day of approval, 6 requirements) + Tagged to your branch (if not, call HMO to re-tag &amp; get agent name).</li>
             </ul>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
 
       <div class="card">
-        <h3>Topic 7: Encoding &amp; Selecting Test Codes (Day 1 Page 6)</h3>
+        <h3>Step 3 &amp; Step 4: Search Web LIS &amp; Complete Patient Registration (Fields 1–13)</h3>
+        <ul>
+          <li><strong>Search:</strong> By <code>Last Name, First Name</code>, <code>PID</code> (<code>D0557878</code>), or <code>Birth Date (MM-DD-YYYY)</code>. Verify Middle Name &amp; Birthdate. If 2+ PIDs found &rarr; type <code>PX HAS MULTIPLE PIDs</code> in Remarks.</li>
+          <li><strong>Special Name Formats:</strong> Suffix (Jr./Sr./II) goes in <strong>First Name</strong> (<code>DELA CRUZ</code> / <code>JUAN JR DE JESUS</code>). Pet/Animal: Last = <code>HACHIKO-DOG</code>, First = <code>(JUAN DELA CRUZ)</code>.</li>
+          <li><strong>Fields 1–13:</strong> Last Name max <strong>25 chars</strong> (<code>Alt + 165</code> = <code>&Ntilde;</code>); First+Middle max <strong>23 chars</strong>; Birthdate <code>MM-DD-YYYY</code>; Existing DPA = <code>USE DATE TODAY</code>; Telephone = <code>0</code> or <code>N/A</code> if none; Sr. Citizen ID* (age 60+, <code>SC#4434</code> &rarr; <code>START WEB CAM</code>); PWD ID (<code>#137404 / ISSUED: 05-12-2021</code> &rarr; <code>START WEB CAM</code>); ID Codes (<code>SC</code>, <code>PWD</code>, <code>PP</code>, <code>LTD</code>, <code>UMID</code>, <code>VIN</code>, <code>SSS</code>, <code>PHIC</code>, <code>TIN</code>, <code>PID</code>, <code>OFW</code>, <code>PRC</code>, <code>PSN</code>); HMO Card (<code>MAXICARE: 1168-... / HEWL</code>).</li>
+          <li><strong>Patient's Photo:</strong> <strong>Inform</strong> (don't ask permission): <em>"Ma'am/Sir, kukuhanan lang po namin kayo ng photo for record purposes."</em> Required for all <strong>except Clinical Trial</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Step 5: Encode Transaction on Customer Bills Page (Fields 1–12)</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Rule / Category</th><th>Exact Codes &amp; Details</th></tr></thead>
+            <thead><tr><th>Field</th><th>What to Encode / Select</th></tr></thead>
             <tbody>
-              <tr><td><strong>Qualitative vs Quantitative</strong></td><td><strong>Qualitative:</strong> result = reactive/non-reactive, +/-, detected/not detected.<br/><strong>Quantitative:</strong> numerical value (e.g. Uric Acid, FBS).</td></tr>
-              <tr><td><strong>Pap Smear (Liquid-Based)</strong></td><td><code>PAPSM</code> — Routine only; <code>PAPSMO</code> — if conducted by Inhouse Doctor.</td></tr>
-              <tr><td><strong>Senior &amp; PWD Package Suffixes</strong></td><td><code>_S</code> = Senior Citizen package code | <code>_W</code> = PWD package code.</td></tr>
-              <tr><td><strong>3 Urinalysis Test Codes</strong></td><td><code>UA</code> (Manual), <code>URINUF</code> (Automated), <code>URINAL</code> (Special test / under medication / post-op).</td></tr>
-              <tr><td><strong>Bacteriology C&amp;S Codes</strong></td><td><strong>NOT taken antibiotics in last 7 days:</strong> <code>CLM1V</code> (&lt;5 y/o), <code>CLM1VA</code> (6 y/o &amp; above).<br/><strong>HAS taken antibiotics in last 7 days:</strong> <code>CLM1R</code> (&lt;5 y/o), <code>CLM1RA</code> (6 y/o &amp; above).</td></tr>
-              <tr><td><strong>Animal / Pediatric / Imaging Codes</strong></td><td>&bull; <strong>Animal:</strong> ends with <code>A</code> (Urine/Blood) or <code>C</code> (Stool/Sepsis).<br/>&bull; <strong>Imaging Body Parts:</strong> <code>AP</code> (X-Ray), <code>L</code> (Ultrasound, e.g., Lower/Upper).<br/>&bull; <strong>Imaging Pediatric:</strong> ends with <code>P</code> (e.g. <code>ECG12P</code>, <code>XRAYP</code> for 15 y/o &amp; below / 7 y/o &amp; below).</td></tr>
-              <tr><td><strong>Test Supply Codes (Web LIS)</strong></td><td><code>GOLD</code> (Chem/Immuno), <code>LAVENDER</code> / <code>EDTA</code> (Hema), <code>BLUE</code> (Coag), <code>CLEAN LEAK-PROOF</code> (CM), <code>30ML/60ML</code> (Drug Test), <code>SCREW</code> (Bacteriology).</td></tr>
+              <tr><td><strong>1. PID / 2. PN</strong></td><td>PID auto-assigned (uneditable); PN = Queue Number.</td></tr>
+              <tr><td><strong>3. Patient Type / 4. Source</strong></td><td>
+                &bull; <strong>WALK-IN</strong> (Personal pay, incl. self-paid PEME): <code>REFERRAL</code> (no doc / doc not tagged / prefers not to encode) or <code>DOCTORS REFERRAL</code> (doc tagged). Senior+PWD = Senior.<br/>
+                &bull; <strong>HMO/INSURANCE</strong>: Provider name (e.g. <code>MAXICARE</code>, <code>INTELLICARE (ASALUS) PWD</code>, <code>SUNLIFE</code>).<br/>
+                &bull; <strong>CORPORATE</strong>: Company + Exam (<code>MEDGROCER-ACCENTURE (APE)</code>, <code>- MISWI</code> if on-site mission completion).<br/>
+                &bull; <strong>CORPORATE HMO</strong>: HMO + Company (<code>MAXICARE-AFNI PHILIPPINES INC (PEME)</code>).
+              </td></tr>
+              <tr><td><strong>5. Clinician's Name</strong></td><td><code>LAST NAME, GIVEN NAME</code> (e.g., <code>PE, ANGELIQUE</code>). <code>1 doc per transaction</code>.</td></tr>
+              <tr><td><strong>6. Clinical Info</strong></td><td><code>LM</code>, <code>LMP</code>, <code>3 DAYS ABSTINENCE</code>, or <code>ADDL TO lab no. ____</code>.</td></tr>
+              <tr><td><strong>7. Remarks</strong></td><td>Walk-In: PX email/address, Dr.'s name (if not tagged). HMO/Corp: Company address, ID Presented.</td></tr>
+              <tr><td><strong>8–12. OR, Item, MOP, Ref</strong></td><td>Item Description = test code (<code>_S</code> Senior, <code>_W</code> PWD, <code>PAPSM</code>/<code>PAPSMO</code>, <code>UA</code>/<code>URINUF</code>/<code>URINAL</code>, <code>CLM1V</code>/<code>CLM1VA</code>/<code>CLM1R</code>/<code>CLM1RA</code>, Animal <code>A</code>/<code>C</code>, Imaging <code>AP</code>/<code>L</code>/<code>P</code>). Accounting Ref Num = <strong>HMO Approval Code</strong>.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3>Topic 9: STAT (Rush) Encoding</h3>
-          <ul>
-            <li>Check <code>LAB TEST INFO</code>: Daily Running vs Non-Running Day &amp; Cut-Off. Lab TAT: Routine = <code>4 hrs</code> | STAT = <code>1.5 hrs</code>.</li>
-            <li><strong>Running Day STAT:</strong> <strong>+50%</strong> added automatically (<code>STAT RUNNING DAY</code>, <code>(MEMBER)</code>, <code>(PWD)</code>, <code>(SENIOR)</code>). No Lab Mgr approval needed if within cut-off.</li>
-            <li><strong>Non-Running Day STAT:</strong> <strong>+100%</strong> added automatically (<code>STAT NON-RUNNING DAY (WI)</code>, <code>(WI-PWD)</code>, <code>(WI-SENIOR)</code>). <strong>Must be approved by Lab Managers</strong>.</li>
-            <li><strong>Imaging STAT:</strong> Verify <strong>available &amp; willing doctor</strong> in Imaging section. Codes: <code>STECG8</code>, <code>STUTZ8</code>, <code>STCXR8</code>, <code>ST2DE8</code>, <code>STTRM8</code>, <code>STSE08</code>, <code>SRCM7X</code>.</li>
-            <li><strong>Labeling:</strong> Mark <code>STAT</code> on OS in <strong>RED INK</strong>; write test name, Date, TC, Px name on container in <strong>BLACK marker</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Topic 10: Additional Tests &amp; Deletion</h3>
-          <ul>
-            <li><strong>Dependent:</strong> Same tube/specimen (FBS+Lipid Gold; CREA+TSH shared Gold) &rarr; reuse 1st sample. <strong>Not Dependent:</strong> explain another extraction/collection needed.</li>
-            <li><strong>Scenario 3 (2 samples, same tubes):</strong> Print 1 OS copy, <strong>stamp with <code>ADDL</code></strong>, encode <code>ADDL TO lab no. ___</code> in <strong>Clinical Info</strong>.</li>
-            <li><strong>Scenario 4 (Different tube — CBC EDTASI &rarr; Coombs EDTASI+REDSI):</strong> Write additional lab no. near original lab no. on PRS/DRS using <strong>RED ballpen</strong> + <code>ADDL TO lab no. ___</code> in Clinical Info.</li>
-            <li><strong>Deletion:</strong> For patient request, wrong PID/source/test/doctor/supply (NOT wrong payment mode — use <code>CPM</code>). Ask <strong>Supervisor approval</strong> after deleting.</li>
-          </ul>
-        </div>
+      <div class="card">
+        <h3>Step 6: Special Cases (STAT, Additional Tests &amp; Deletion)</h3>
+        <ul>
+          <li><strong>STAT:</strong> Running Day = <strong>+50%</strong> (<code>STAT RUNNING DAY</code>, no Lab Mgr approval if within cut-off). Non-Running Day = <strong>+100%</strong> (<code>STAT NON-RUNNING DAY (WI)</code>, <strong>must be approved by Lab Managers</strong>). Imaging STAT = verify <strong>available &amp; willing doctor</strong>. Mark <code>STAT</code> on OS in <strong>RED INK</strong>; write Test, Date, TC, Px Name on container in <strong>BLACK marker</strong>. Lab TAT: Routine <code>4 hrs</code> | STAT <code>1.5 hrs</code>.</li>
+          <li><strong>Additional Tests:</strong> Dependent (same tube/specimen) &rarr; share sample. Not Dependent &rarr; explain another extraction/collection needed. Scenario 3 (2 samples, same tubes) &rarr; print 1 OS copy, <strong>stamp <code>ADDL</code></strong>, put <code>ADDL TO lab no. ___</code> in Clinical Info. Scenario 4 (different tube, e.g. Coombs) &rarr; write add'l lab no. on PRS/DRS using <strong>RED ballpen</strong> + <code>ADDL TO lab no. ___</code>.</li>
+          <li><strong>Deletion:</strong> Valid for PX request, wrong PID/source/test/doc/supply (NOT wrong payment mode — use <code>CPM</code>). Ask <strong>Supervisor approval</strong> after deleting.</li>
+        </ul>
       </div>
     `
   },
 
   cashiering: {
-    heroTitle: "5. Cashiering, Forms & BNC Cut-Off Procedure",
-    heroDesc: "All counter slips/forms, Cash vs Charge referral rules, HMO approvals, BNC shortcuts (F1/F6/F12), Shortage vs Excess, Credit Memo, and Refunds.",
+    heroTitle: "Station 3: Cashiering & BNC Cut-Off Rotation (End-to-End)",
+    heroDesc: "From securing your ₱2,000 Change Fund at start of shift, collecting payment & issuing slips, to end-of-shift BNC tallying and Mesh Bag endorsement.",
     html: `
       <div class="card">
-        <h3>Forms &amp; Slips Issued at the Counter</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Form / Slip</th><th>When to Issue / Rules</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Patient Registration Slip (PRS)</strong></td><td>3 Parts: Patient Info, Test Request &amp; Prep, Consent Form.</td></tr>
-              <tr><td><strong>Gynecological &amp; Anogenital Consent</strong></td><td>Required for <strong>Transvaginal / Transrectal Ultrasound</strong> or <strong>Pap Smear</strong>.</td></tr>
-              <tr><td><strong>Microbiology Request Form</strong></td><td>Culture &amp; Sensitivity, Gram Stain, Sputum AFB/DSSM, KOH Smear, India Ink, Strep B Antigen, CTG ID, Environmental Analysis, Fungal C&amp;S, Water Analysis.</td></tr>
-              <tr><td><strong>Routing Slip</strong></td><td>2+ specimen types, 2+ tests in different sections, 2+ imaging/medical procedures, OR <strong>ANY CHARGE transaction</strong> (HMO, Insurance, Corporate).</td></tr>
-              <tr><td><strong>Order Slip (OS) &amp; Service Invoice</strong></td><td>OS given to walk-in patients (<strong>extra copy</strong> if Imaging). Service Invoice given to walk-in paying patients (Cash or Mixed). Credit Card = <strong>2 slips</strong> (HP + Customer).</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Referral Forms &amp; Payment Switching</h3>
-          <ul>
-            <li><strong>CASH Corporate:</strong> OLD or NEW HP Referral Form. Even if incomplete/old/unavailable, <strong>proceed</strong> if PX knows Company Name &amp; Tests/Package, signs referral/PRS, and you scan/save copy.</li>
-            <li><strong>CHARGE Corporate:</strong> <strong>NEW Version ONLY</strong> with all 6 details. If incomplete/old, <strong>Do Not Proceed</strong>.</li>
-            <li><strong>Exception — 119583 FEU (Charge):</strong> 7 days after issuance, OR if date range given (June 10–20), use <strong>End Date (June 20)</strong> to count validity.</li>
-            <li><strong>Cash &rarr; Charge:</strong> <strong>Not Allowed</strong> unless approved by <strong>both Account Holder &amp; Accounting</strong>.</li>
-            <li><strong>Charge &rarr; Cash:</strong> <strong>Allowed</strong> if PX agrees to pay cash (same source &amp; package MOD; follow JO).</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>HMO Approval &amp; LOA Requirements</h3>
-          <ul>
-            <li><strong>4 Approval Channels:</strong> Veridata/Medlink Terminal, HMO Hotline, HMO Provider's Portal, Branch HMO Program (BHA).</li>
-            <li><strong>6 LOA Requirements:</strong> Approval code (write agent name), within validity (<strong>2 days + day of approval</strong>), tagged to correct provider &amp; branch, accredited doctor w/ diagnosis, PX signature, Doctor signature.</li>
-            <li><strong>With Approval:</strong> Valid ID + Valid LOA + Tagged to your branch.</li>
-          </ul>
+        <h3>End-to-End Flow at the Cashiering Station</h3>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="step-tag">Start of Shift</span><strong>Secure Change Fund</strong><p>Receive ₱2,000 Change Fund (bills &amp; coins) separately.</p></div>
+          <div class="flow-step"><span class="step-tag">During Shift</span><strong>Collect Payment</strong><p>Cash, Card (2 slips), GCash/Maya/Starpay, or Charge/LOA.</p></div>
+          <div class="flow-step"><span class="step-tag">During Shift</span><strong>Issue Slips &amp; Forms</strong><p>Service Invoice, Order Slip (+Imaging copy), Routing Slip, Consents.</p></div>
+          <div class="flow-step"><span class="step-tag">Before Cut-Off</span><strong>Fix Modes (CPM/CM)</strong><p>Use CPM before posting (never delete); Mixed &rarr; CHARGE.</p></div>
+          <div class="flow-step"><span class="step-tag">Cut-Off</span><strong>Tally in BNC (F1)</strong><p>Count cash (exclude Change Fund), Get Data, check Shortage/Excess.</p></div>
+          <div class="flow-step"><span class="step-tag">End of Shift</span><strong>Logbook &amp; Mesh Bag</strong><p>Log sales, Sup initials, cash in Mesh Bag, return ₱2,000 separately.</p></div>
         </div>
       </div>
 
       <div class="card">
-        <h3>End-of-Shift BNC Cut-Off Procedure</h3>
+        <h3>During Shift: Payment Collection &amp; Exact Slips to Issue</h3>
+        <ul>
+          <li><strong>Payment Modes &amp; Ref Types:</strong> Cash, Credit Card (<strong>2 slips: 1 HP, 1 Customer</strong>), <code>GCASH</code>, <code>MAYA QR</code>, <code>STARPAY</code>, <code>Cif</code>, <code>Flight No.</code>, <code>Employee ID</code>, <code>ORIGINAL LAB NUMBER</code>.</li>
+          <li><strong>Payment Switching Rules:</strong> <code>Cash &rarr; Charge</code> is <strong>NOT ALLOWED</strong> unless approved by <strong>both Account Holder &amp; Accounting</strong>. <code>Charge &rarr; Cash</code> is <strong>ALLOWED</strong> if PX agrees to pay cash (follow JO).</li>
+          <li><strong>Which Slips/Forms to Give the Patient:</strong>
+            <ul>
+              <li><strong>Service Invoice:</strong> Given to walk-in paying patients (Cash or Mixed).</li>
+              <li><strong>Order Slip (OS):</strong> Given to walk-in patients (<strong>give another copy</strong> if patient has Imaging).</li>
+              <li><strong>Routing Slip:</strong> Required for 2+ specimen types, 2+ tests in different sections, 2+ imaging procedures, OR <strong>ANY CHARGE transaction</strong> (HMO, Insurance, Corporate).</li>
+              <li><strong>Consent &amp; Request Forms:</strong> <em>Gyne/Anogenital Consent</em> (Transvaginal/Transrectal UTZ or Pap Smear); <em>Microbiology Request Form</em> (C&amp;S, Gram Stain, AFB/DSSM, KOH, India Ink, Strep B, CTG ID, Environmental, Fungal C&amp;S, Water Analysis); <em>Online Results Auth</em> (give ONLY if PX says NO to viewing online / personal pick-up — attach to Service Invoice).</li>
+            </ul>
+          </li>
+          <li><strong>Refunds &amp; Cash Voucher:</strong> Refunds are strictly discouraged; need <strong>Management Approval</strong> + Service Invoice (or <strong>Affidavit of Loss</strong>) + Order Slip + <strong>Handwritten Refund Request Letter</strong>. <strong>Cash Voucher</strong> = withdrawing cash from Petty Cash Fund.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>End-of-Shift BNC Cut-Off Procedure (2–3 Cut-Offs per Day)</h3>
         <ol>
-          <li><strong>Change Fund:</strong> <strong>₱2,000</strong> (bills &amp; coins) — keep <strong>separate</strong> from sales; return separately at end of shift.</li>
-          <li><strong>Count Cash on Hand:</strong> Exclude Change Fund and collections.</li>
-          <li><strong>BNC Program:</strong> Press <code>F1</code> (Cashier) &rarr; <code>Get Data</code> &rarr; enter cash amount &rarr; compare tally.</li>
-          <li><strong>Fix Before Posting:</strong> Use <code>CPM</code> (Change Payment Mode) <strong>before</strong> posting cut-off (Supervisor approval; never delete!). Mixed payment &rarr; change to <code>CHARGE</code>. Other Modes &rarr; remarks + single <code>CM</code> no. (<code>F6</code> = LOA Checking, <code>F12</code> = Change Cash).</li>
-          <li><strong>Logbook &amp; Mesh Bag:</strong> Write in Daily Sales Report Logbook (<code>Date</code>, <code>CTR#</code>, <code>Cash</code>, <code>Collection + Lab No.</code>, <code>Encoder's Name</code>). Supervisor/Head Cashier initials. Place cash in <strong>Mesh Bag</strong>. No money left in drawer except Change Fund.</li>
+          <li><strong>Count Cash on Hand:</strong> Total all cash sales (<strong>DO NOT include the ₱2,000 Change Fund or any collections</strong>).</li>
+          <li><strong>Open BNC Program:</strong> Press <code>F1</code> (Cashier) &rarr; click <code>Get Data</code> &rarr; enter cash amount &rarr; compare against BNC tally.</li>
+          <li><strong>Resolve Issues BEFORE Posting Cut-Off:</strong>
+            <ul>
+              <li><strong>Wrong Payment Mode:</strong> Use <code>CPM</code> (Change Payment Mode) — <strong>cannot be done after posting</strong>, never delete, needs Supervisor approval.</li>
+              <li><strong>Mixed Payment:</strong> Change payment mode to <code>CHARGE</code>; identify any deleted mixed-payment transactions.</li>
+              <li><strong>Other Modes:</strong> Must have remarks and be posted with a <strong>single CM (Credit Memo) no.</strong></li>
+              <li><strong>Shortcuts:</strong> <code>F6</code> = LOA Checking | <code>F12</code> = Change Cash (<code>Send Request &rarr; OK</code>, inform Supervisor).</li>
+            </ul>
+          </li>
+          <li><strong>Once Supervisor approves Change Cash &amp; CPM:</strong> Click <strong>Post</strong>.</li>
+          <li><strong>Logbook &amp; Mesh Bag:</strong> Write in <strong>Daily Sales Report Logbook</strong> (<code>Date</code>, <code>CTR#</code>, <code>Cash</code>, <code>Collection + Lab No.</code>, <code>Encoder's Name</code>). Supervisor/Head Cashier verifies and initials each amount. Put cash inside the <strong>Mesh Bag</strong> and hand to Supervisor/Head Cashier. Return <strong>₱2,000 Change Fund separately</strong>. <em>No money left in drawer except Change Fund!</em></li>
         </ol>
         <div class="grid-2">
           <div class="callout danger">
-            <strong>Shortage:</strong> Encoder-cashier pays balance within the day.<br/>
-            <strong>Excess:</strong> Surrender ALL sales (including excess) and report to Supervisor/OIC/Head Cashier.
+            <strong>Shortage vs Excess:</strong><br/>
+            &bull; <strong>Shortage:</strong> Encoder-cashier pays balance within the day.<br/>
+            &bull; <strong>Excess:</strong> Surrender ALL sales (including excess) and report to Supervisor/Deputy/OIC or Head Cashier.
           </div>
           <div class="callout warn">
-            <strong>6 Reasons Sales Don't Tally:</strong> (a) Delete transactions, (b) Payment mode not changed/matched, (c) Mixed payment, (d) Borrowed money from other counters, (e) Change not given, (f) Manually encoded.
+            <strong>6 Reasons Sales Don't Tally:</strong> (a) Delete transactions, (b) Payment mode not changed/matched, (c) Mixed payment, (d) Borrowed money from other counters, (e) Change not given to PX, (f) Manually encoded.
           </div>
         </div>
-        <p><strong>Credit Memo (CM):</strong> Free of charge w/ Management Approval (Exchange deals, Authorized repeat collection, QC, Re-encoded for result only), Additional supplies, Confirmatory tests charged to HPD, Employee benefit, Gift certificate.<br/>
-        <strong>Refunds:</strong> Strictly discouraged; needs Management Approval + Service Invoice (or <strong>Affidavit of Loss</strong>) + Order Slip + <strong>Handwritten Refund Request Letter</strong>. <strong>Cash Voucher:</strong> Petty Cash Fund withdrawal.</p>
       </div>
     `
   },
 
   releasing: {
-    heroTitle: "6. Releasing Process (Day 3 Complete) & Test Preps",
-    heroDesc: "Everything from Day 3 (Pages 1–9 of 9): Health Online, PE Walk-In, Patient Search, Confidentiality, Folding, Envelopes, Corporate/Insurance Reflex & FME, Emailing, and Transmittal (HPD1.com).",
+    heroTitle: "Station 4: Releasing Rotation — Walk-In & HMO (End-to-End)",
+    heroDesc: "Complete Day 3 Step 1 to Step 8 workflow for releasing Walk-In, HMO, and Home Service results at the Releasing counter.",
     html: `
       <div class="card">
-        <h3>Day 3: Programs Used in Releasing &amp; Printing Matrix</h3>
-        <ul>
-          <li><strong>Health Online (Branch Access):</strong> Primary program for Lab, Imaging, Special Test Tab (handled by Main Lab - Special Test), Histopath Tab, Microbiology Tab. Also alternative when Web LIS is down.</li>
-          <li><strong>Web LIS – Releasing Tab:</strong> Views/prints most lab results up to <strong>3 months</strong> from transaction date.</li>
-          <li><strong>PE Walk-In Program:</strong> <code>NEW ENTRY</code>, <code>FOR PE</code>, <code>PE DONE</code>, <code>W/ ADDL LABNO</code>, <code>FOR EVALUATION</code>, <code>OWN FORM</code>, <code>CENTRALIZED EVAL</code>, <code>HEAD APPROVAL</code>, <code>COMPLETE</code>, <code>PENDING</code>, <code>RE-EVALUATION</code>, <code>CANCELLED</code>.</li>
-          <li><strong>3 Types of Reports:</strong> (1) <strong>Normal/Negative</strong>, (2) <strong>Non-Normal/Abnormal</strong> (asterisks, letters, words, arrows), (3) <strong>Cumulative Report</strong> (5 past results of same test, <strong>single-page tests only</strong>; click Yes/No on popup).</li>
-          <li><strong>4 Physical Results Walk-In Must Release:</strong> <code>Smears (Pap Smear)</code>, <code>Histopathology</code>, <code>HIV 1 &amp; 2 (with FFC Result)</code>, <code>ECG &amp; Ultrasound (UTZ)</code>.</li>
-        </ul>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Result Type</th><th>Generate Results</th><th>Print On (Paper Type)</th></tr></thead>
-            <tbody>
-              <tr><td>Laboratory / Imaging / Histopath</td><td><code>without header</code></td><td>HPD Results Form</td></tr>
-              <tr><td>COVID Swab</td><td><code>with header</code></td><td>HPD Results Form strictly with PAB Logo / Bond Paper (Short)</td></tr>
-              <tr><td>Microbiology</td><td>Fixed w/ HPD logo &amp; main lab address</td><td>Bond Paper (Short)</td></tr>
-              <tr><td>Special Test / PEME / APE</td><td>N/A</td><td>Bond Paper (Short)</td></tr>
-            </tbody>
-          </table>
+        <h3>End-to-End Flow at Walk-In &amp; HMO Releasing</h3>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="step-tag">Step 1</span><strong>Screen Claimant</strong><p>Ask for OR/OS/Routing Slip &amp; Valid ID (+Auth Letter if Rep).</p></div>
+          <div class="flow-step"><span class="step-tag">Step 2</span><strong>Scan &amp; Seat PX</strong><p>Scan receipt in Patient Search, advise to wait (FCFS + Priority).</p></div>
+          <div class="flow-step"><span class="step-tag">Step 3</span><strong>Generate / Check</strong><p>Use Health Online (primary), Web LIS (3 mos), or PE Walk-In.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 4</span><strong>Verify &amp; Fold</strong><p>Check completeness, 4-step fold, seal HIV/Drug Test separately.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 5</span><strong>Call &amp; Verify</strong><p>Call claimant, ask open/close-ended verification questions.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 6</span><strong>Log &amp; Release</strong><p>Encode Claimed By, Double-click to sign, Remarks (COMPLETE / TF).</p></div>
         </div>
       </div>
 
       <div class="card">
-        <h3>Required Documents &amp; Step-by-Step Releasing Sequence</h3>
-        <div class="grid-2">
-          <div>
-            <h4>Required Documents</h4>
-            <ul>
-              <li><strong>Walk-In Cash (Patient):</strong> Official Receipt &amp; Order Slip + 1 Valid ID (parent/guardian for minor).</li>
-              <li><strong>Walk-In Cash (Authorized Rep):</strong> Authorization Letter / Authorize to Collect Results signed by PX + 1 Valid ID of PX + 1 Valid ID of Rep.</li>
-              <li><strong>HMO (Patient):</strong> Routing Slip + 1 Valid ID.</li>
-              <li><strong>HMO (Authorized Rep):</strong> Authorization Letter signed by PX + Routing Slip + 1 Valid ID of PX + 1 Valid ID of Rep.</li>
-            </ul>
-            <p><strong>Online Results Authorization:</strong> If PX knows how to view online / will pick up personally (YES) &rarr; no copy needed. If NO &rarr; attach to Service Invoice.</p>
-          </div>
-          <div>
-            <h4>Releasing Sequence (8 Steps)</h4>
-            <ol>
-              <li><strong>Correctness &amp; Completeness:</strong> Check if complete. If rep is claiming, point out PX's name on each page without compromising confidentiality.</li>
-              <li><strong>Confidentiality:</strong> Insert in window envelope. <strong>HIV &amp; Drug Test MUST always have their own separate window envelope, sealed with scotch tape + initials across sealed edges using a marker!</strong></li>
-              <li><strong>Fold Results</strong> (4-step fold) &rarr; <strong>4. Call Patient</strong> (Open/Close-ended questions).</li>
-              <li><strong>5. Claimed By:</strong> e.g. <code>JOSE DELA CRUZ-FATHER</code> &rarr; <strong>6. Double-click to sign</strong>.</li>
-              <li><strong>7. Released By</strong> (pre-filled) &rarr; <strong>8. Remarks:</strong> <code>COMPLETE (NAME, SC ID)</code> or <code>TF U/A</code>.</li>
-            </ol>
-          </div>
+        <h3>Step 1 &amp; Step 2: Screen Documents &amp; Verify Authorized Representative</h3>
+        <div class="script-box">
+          <span class="script-label">Corex Releasing Spiels (Screening &amp; Claiming)</span>
+          <div class="script-quote">"For claiming results? May I borrow your receipt please?"</div>
+          <div class="script-quote">"Kukunin na po ang resulta? Tinawag na ba? Ilabas po ba ng resulta? Pakihiram po ng receipt at isang valid ID... Salamat po!"</div>
+          <div class="script-quote"><strong>If Representative:</strong> "Are you claiming the results for someone else? How are you related to patient? Kaninong results po ang kukunin ninyo? Kaano-ano po ng patient?"</div>
         </div>
+        <ul>
+          <li><strong>Walk-In Cash (Patient):</strong> OR &amp; Order Slip + 1 Valid ID (parent/guardian for minor).</li>
+          <li><strong>Walk-In Cash (Authorized Rep):</strong> Signed Authorization Letter + 1 Valid ID of Patient + 1 Valid ID of Rep (+ OR/OS). <em>If missing Patient ID or Auth Letter &rarr; <strong>DO NOT RELEASE (NO)</strong>!</em></li>
+          <li><strong>HMO (Patient):</strong> Routing Slip + 1 Valid ID. (<strong>HMO Rep:</strong> Signed Authorization Letter + Routing Slip + 1 Valid ID of PX + 1 Valid ID of Rep).</li>
+          <li>Scan OR/OS/Routing Slip in <strong>Patient Search Program</strong> (search by PID, Name, or Lab No. barcode). Screen by Patient Type, Source, Dispatch info, and Remarks (e.g., <code>HOLD RESULT WITH BALANCE</code>, <code>NEED TO SIGN LOA</code>). Advise claimant to sit (FCFS with priority).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Step 3: Generate &amp; Print Results (Health Online / Web LIS / PE Walk-In)</h3>
+        <ul>
+          <li><strong>Programs:</strong> <strong>Health Online</strong> (primary for Lab, Imaging, Special Test Tab, Histopath Tab, Microbiology Tab), <strong>Web LIS Releasing Tab</strong> (up to <strong>3 months</strong> from transaction date), <strong>PE Walk-In Program</strong> (<code>NEW ENTRY</code>, <code>FOR PE</code>, <code>PE DONE</code>, <code>W/ ADDL LABNO</code>, <code>FOR EVALUATION</code>, <code>OWN FORM</code>, <code>CENTRALIZED EVAL</code>, <code>HEAD APPROVAL</code>, <code>COMPLETE</code>, <code>PENDING</code>, <code>RE-EVALUATION</code>, <code>CANCELLED</code>).</li>
+          <li><strong>Printing Rules:</strong> Lab / Imaging / Histopath = <code>without header</code> on <strong>HPD Results Form</strong>. COVID Swab = <code>with header</code> on <strong>HPD Results Form strictly w/ PAB Logo</strong> / Bond Paper (Short). Microbiology = Fixed w/ HPD logo &amp; main lab address on <strong>Bond Paper (Short)</strong>. Special Test / PEME / APE = <strong>Bond Paper (Short)</strong>.</li>
+          <li><strong>3 Report Types:</strong> Normal, Non-Normal/Abnormal (asterisks/arrows/letters), <strong>Cumulative Report</strong> (5 past results of same test, <strong>single-page tests only</strong>).</li>
+          <li><strong>4 Physical Results Walk-In Must Release:</strong> <code>Smears (Pap Smear)</code>, <code>Histopathology</code>, <code>HIV 1 &amp; 2 (with FFC Result)</code>, <code>ECG &amp; Ultrasound (UTZ)</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Step 4, 5 &amp; 6: Confidentiality, Envelopes, Calling &amp; Signing Out</h3>
+        <ul>
+          <li><strong>Correctness &amp; Completeness:</strong> Verify all pages are complete. If rep is claiming, point out PX's name on each page without compromising confidentiality.</li>
+          <li><strong>Confidentiality (HIV &amp; Drug Test):</strong> MUST always have its <strong>own separate window envelope</strong>; seal the flap with <strong>scotch tape</strong> and affix <strong>initials across the sealed edges using a marker</strong>!</li>
+          <li><strong>Envelope Guide:</strong> Lab/ECG/2D-Echo/ABPM/Vascular/Doctor's Clinic = <code>Window Envelope</code> | UTZ = <code>Thermal: Window Env; Photo: 10x12 HPD Env</code> | Holter/Treadmill/Stress Echo = <code>Short Brown Env</code> | X-Ray/Mammo/CT = <code>14x17 HPD Env</code>. (Multiple results = 1 envelope only).</li>
+          <li><strong>4-Step Fold &rarr; Call Claimant:</strong> Ask open-ended questions (<em>"Whose results are you claiming?"</em>, <em>"Ano pong pangalan nila?"</em>, <em>"Kaano-ano po ang pasyente?"</em>) or close-ended verification.</li>
+          <li><strong>Patient Search Sign-Out:</strong> Type <code>Claimed By: JOSE DELA CRUZ-FATHER</code> &rarr; <strong>Double-click to sign</strong> &rarr; check <code>Released By</code> &rarr; Remarks: <code>COMPLETE (NAME, SC ID)</code> or <code>TF U/A</code> (pending). Statuses: <code>PICK UP</code>, <code>PARTIAL RELEASE</code>, <code>COMPLETE</code>.</li>
+          <li><strong>Results Releasing Logbook:</strong> Used for (1) Interbranch results, (2) Patient Search downtime, (3) Drive-Through results.</li>
+          <li><strong>Bid Farewell (Corex):</strong> <em>"Thank you. Ingat po!"</em> (Warm smile, eye contact, relaxed tone).</li>
+        </ul>
+      </div>
+    `
+  },
+
+  encoding: {
+    heroTitle: "Station 5: Releasing Rotation — Corporate, Insurance & Transmittal",
+    heroDesc: "Complete Day 3 end-of-shift & dispatch workflow for Corporate/Insurance accounts: cut-offs, Reflex tests, FME#, Emailing (Outlook/Thunderbird), and Transmittal (HPD1.com).",
+    html: `
+      <div class="card">
+        <h3>End-to-End Flow at Corporate &amp; Insurance Releasing</h3>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="step-tag">Step 1</span><strong>Monitor Cut-Offs</strong><p>Generate Patient Search list at 1st (6–10AM) &amp; 2nd (10:01AM+) cut-offs.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 2</span><strong>Check JOVIEW Rules</strong><p>Verify dispatch mode, email recipients, TAT, zip password.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 3</span><strong>Reflex &amp; FME# Check</strong><p>Verify S-P-A-G-F-E-B reflex tests &amp; 24-hr FME# rules.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 4</span><strong>Soft Copy (Email)</strong><p>Check Waiver (if Walk-In), send via Outlook/Thunderbird.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 5</span><strong>Hard Copy &amp; Transmittal</strong><p>Create Transmittal Slip in HPD1.com, attach to envelope.</p></div>
+          <div class="flow-step"><span class="step-tag">Step 6</span><strong>Tag &amp; Document</strong><p>Update Patient Search Notes &amp; scan Transmittal Picked-Up/Delivered.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Step 1: Patient Search Program — 2 Cut-Offs &amp; 5 Corporate Statuses</h3>
+        <p><strong>2 Daily Cut-Offs:</strong> 1st Cut-Off = <code>6:00 AM – 10:00 AM</code> | 2nd Cut-Off = <code>10:01 AM – onwards (end of shift)</code>.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Result / Test</th><th>Envelope Used</th><th>Remarks</th></tr></thead>
+            <thead><tr><th>Status</th><th>Meaning &amp; Exact Notes Format</th></tr></thead>
             <tbody>
-              <tr><td>Lab, ECG, 2D Echo, ABPM, Vascular, Doctor's Clinic</td><td>Window Envelope</td><td>For multiple results: 1 envelope only (insert inside HPD brown envelope if Imaging has one).</td></tr>
-              <tr><td>Ultrasound</td><td>Thermal: Window Env | Photo: 10x12 HPD Env</td><td>—</td></tr>
-              <tr><td>Holter, Treadmill, Stress Echo</td><td>Short Brown Envelope</td><td>Already provided by Imaging</td></tr>
-              <tr><td>X-Ray, Mammo, CT Scan</td><td>14x17 HPD Envelope</td><td>Already provided by Imaging</td></tr>
+              <tr><td><strong>PICK UP</strong></td><td>Default status for pick-up, home service, HMO (w/o PE) &amp; pick-up w/ PE.</td></tr>
+              <tr><td><strong>FOR CHECKING</strong></td><td>All results need attention for monitoring/dispatching. Input pending test in Notes (e.g. <code>No Feca</code>), or leave blank if complete.</td></tr>
+              <tr><td><strong>PARTIAL RELEASE</strong></td><td>Already dispatched (Corporate / Insurance / Auto Send / Pick-up) but pending due to <code>TF</code> or <code>TCB</code> test (e.g. <code>SENT 2/5/2026 Pending: TF U/A</code>).</td></tr>
+              <tr><td><strong>PENDING</strong></td><td>For Send/Online: tests dispatched but PE result pending (<code>SENT 2/5/2026 Pending: Repeat U/A</code>), or PE done but tests not online yet, or Pick-up/Online w/ PE needing IM clearance.</td></tr>
+              <tr><td><strong>COMPLETE</strong></td><td>Dispatched w/ no pending test (<code>SENT 2/5/2026</code>), dispatched w/ classification (<code>SENT 2/5/2026 Class B</code>), or Pick-up complete.</td></tr>
             </tbody>
           </table>
         </div>
@@ -573,23 +330,108 @@ const SECTIONS = {
 
       <div class="grid-2">
         <div class="card">
-          <h3>Corporate &amp; Insurance Releasing (Patient Search)</h3>
+          <h3>Step 2 &amp; 3: Insurance LOA, REFLEX (<code>S-P-A-G-F-E-B</code>) &amp; FME#</h3>
           <ul>
-            <li><strong>2 Cut-Offs:</strong> 1st = <code>6:00 AM – 10:00 AM</code> | 2nd = <code>10:01 AM – onwards</code> (end of shift).</li>
-            <li><strong>Statuses:</strong> <code>PICK UP</code>, <code>FOR CHECKING</code> (note pending test, or blank if complete), <code>PARTIAL RELEASE</code> (e.g. <code>SENT 2/5/2026 Pending: TF U/A</code>), <code>PENDING</code> (eval/PE/IM clearance pending), <code>COMPLETE</code> (e.g. <code>SENT 2/5/2026 Class B</code>).</li>
-            <li><strong>Insurance LOA:</strong> Forward copy of LOA to Corporate Releasing Specialist to attach with result &amp; <strong>2 transmittal slips</strong>.</li>
-            <li><strong>Insurance REFLEX Companies (<code>S-P-A-G-F-E-B</code>):</strong> Sunlife/Sunlife Grepa, Phil. AXA, Allianz PNB, Generali, FWD, East West Ageas TROO, BDO Life (e.g., <code>HUR &rarr; Microalbumin</code>, <code>(+) Protgen</code>).</li>
-            <li><strong>FME#:</strong> Scan &amp; email within <strong>24 hours</strong>; <strong>zero omission</strong>; doctor notes complete details for all YES answers; every error must have <strong>physician countersign</strong>.</li>
+            <li><strong>Insurance LOA:</strong> Forward copy of LOA to Corporate Releasing Specialist to attach with result and <strong>2 transmittal slips</strong>.</li>
+            <li><strong>Insurance Companies Requiring REFLEX Tests (<code>S-P-A-G-F-E-B</code>):</strong>
+              <ul>
+                <li><code>S</code> — Sunlife / Sunlife Grepa</li>
+                <li><code>P</code> — Phil. AXA</li>
+                <li><code>A</code> — Allianz PNB</li>
+                <li><code>G</code> — Generali Insurance</li>
+                <li><code>F</code> — FWD Insurance</li>
+                <li><code>E</code> — East West Ageas TROO</li>
+                <li><code>B</code> — BDO Life</li>
+              </ul>
+              <em>(e.g., HUR &rarr; Microalbumin; (+) Protgen).</em>
+            </li>
+            <li><strong>Full Medical Exam (FME#):</strong> Scan &amp; email within <strong>24 hours</strong> from transaction date/time; <strong>zero omission</strong>; doctor must note complete details for all YES answers; every error must have <strong>physician countersign</strong>.</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>Emailing, Hard Copy Transmittal &amp; Test Preps</h3>
+          <h3>Step 4: Soft Copy Dispatch (Outlook / Thunderbird)</h3>
           <ul>
-            <li><strong>No Waiver, No Email Policy (Walk-In/Home Service):</strong> Must sign <em>Waiver for E-Mailing Results</em> before emailing.</li>
-            <li><strong>Email Subject Format:</strong> <code>LAB AND/OR IMAGING RESULT OF DELA CRUZ, JUAN (COMPLETE)</code> or <code>(PARTIAL)</code>.</li>
-            <li><strong>Transmittal (<code>HPD1.com</code>):</strong> Create transmittal slip for hard-copy results, attach to envelope. Branches tag <code>Picked Up</code> when messenger gets item; Main Branch tags <code>Delivered</code> only upon messenger return.</li>
-            <li><strong>Key Preps:</strong> FBS (8–12h fast, Gold), Lipid (10–12h fast, Gold), Urinalysis (midstream, 4th day after mens, Weebag for toddler), Fecalysis (30m mushy / 1h formed), Semen (2–7d abstinence, pre-weighed wide-mouth), UTZ (Lower = Full bladder; Upper = 6h NPO; Whole = Both).</li>
+            <li><strong>No Waiver, No Email Policy (Walk-In &amp; Home Service):</strong> Must obtain patient's signed <em>Waiver for E-Mailing Results</em> before emailing.</li>
+            <li><strong>Step 1:</strong> Open Microsoft Outlook or Thunderbird (use <code>JOVIEW</code> Releasing Instructions for recipients &amp; zip password, e.g., <code>PRU030624</code>).</li>
+            <li><strong>Step 2 (Exact Subject):</strong><br/><code>LAB AND/OR IMAGING RESULT OF DELA CRUZ, JUAN (COMPLETE)</code> or <code>(PARTIAL)</code>.</li>
+            <li><strong>Step 3:</strong> Use official Dear Valued Patient body template (mentions Adobe Reader, online portal, and Mobile App).</li>
+            <li><strong>Step 4:</strong> Document status &amp; date/time in <strong>Patient Search Program</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Step 5 &amp; Step 6: Hard Copy Dispatch &amp; Transmittal Program (<code>HPD1.com</code>)</h3>
+        <ol>
+          <li>Verify on-hand results against the Tests column in Patient Search.</li>
+          <li>Login to <code>HPD1.com</code> &rarr; click <strong>Transmittal Tab</strong> &rarr; input Company/Hospital, Contact Person/Address, Care Of, Dept/Section, Patient Name(s) &amp; Particulars, Encoder &rarr; click <strong>Create New Transmittal</strong>.</li>
+          <li>Attach transmittal slip to envelope and update Patient Search Notes (<code>Incomplete</code>, <code>FME-TCB DUE TO...</code>, <code>Class BOnline</code>, <code>sent 04-06-2026...</code>).</li>
+          <li><strong>Tagging Statuses:</strong> <code>New</code> (created) &rarr; <code>Picked-Up</code> (<strong>Branches:</strong> scan when messenger gets item; <strong>Main Branch:</strong> scan before handing to messenger coordinator) &rarr; <code>Pending</code> (Messenger Coordinator received) &rarr; <code>For Delivery</code> (Messenger received for recipient) &rarr; <code>Delivered</code> (<strong>Tagged only upon return of messenger in Main Branch</strong>).</li>
+        </ol>
+      </div>
+    `
+  },
+
+  websites: {
+    heroTitle: "6. Websites, Portals, Branch Basics & Test Code Reference",
+    heroDesc: "All 9 HPD websites/systems, LOA Dashboard scripts, Escalation Matrix, Branch tiers, Medical Terms, and Topic 7 Test Codes.",
+    html: `
+      <div class="card">
+        <h3>All 9 HPD Websites, Portals &amp; Programs</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>System / Website</th><th>Access / URL</th><th>Primary Function</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. HPD Queuing System</strong></td><td>Frontline Desktop</td><td>Triage, verify record (any branch), create record, generate Queue Number.</td></tr>
+              <tr><td><strong>2. Web LIS</strong></td><td>Firefox / Chrome</td><td>Patient Registration, Customer Bills, Delete Logs, Releasing (3 mos), Reference (Lab Test Info), Audit Trail, LOA.</td></tr>
+              <tr><td><strong>3. LOA Dashboard</strong></td><td>Web LIS (<code>LOA</code> tab)</td><td>View online corporate/HMO endorsements.</td></tr>
+              <tr><td><strong>4. Sales Portal (JOVIEW)</strong></td><td><code>http://io.hpdlab.com:91/JO/JOVIEW</code></td><td>Check company Branch, Source, MOP, MOE, Releasing Instructions &amp; Zip Passwords.</td></tr>
+              <tr><td><strong>5. Health Online</strong></td><td>Branch Login (All Branches)</td><td>Primary program for generating Lab, Imaging, Special Test, Histopath &amp; Microbiology results.</td></tr>
+              <tr><td><strong>6. Patient Search</strong></td><td>Branch Desktop (Releasing)</td><td>Track Walk-In/HMO &amp; Corporate/Insurance cut-off statuses and signatures.</td></tr>
+              <tr><td><strong>7. BNC Program</strong></td><td>Cashier Desktop</td><td><code>F1</code> Cashier, <code>F6</code> LOA Checking, <code>F12</code> Change Cash, <code>CPM</code>, <code>CM</code>.</td></tr>
+              <tr><td><strong>8. Help Desk (IT vs Sales)</strong></td><td>Email / Portal</td><td>IT: LOA internet down / manual encoding (Date, Name, Lab No.). Sales: Portal lookup, Voucher, Sales Endorsement.</td></tr>
+              <tr><td><strong>9. Transmittal Program</strong></td><td><code>HPD1.com</code> (<code>Transmittal Tab</code>)</td><td>Create &amp; track transmittals (<code>New</code>, <code>Picked-Up</code>, <code>Pending</code>, <code>For Delivery</code>, <code>Delivered</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>LOA Dashboard: All 9 Common Issues &amp; Exact Scripts</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Issue</th><th>Fixer</th><th>Script / Rule</th></tr></thead>
+            <tbody>
+              <tr><td>1. Name not found</td><td>Client (HR)</td><td><em>"Hi Ma'am/Sir! May na-receive po ba kayo na confirmation email? Kung wala po, makisuyo na lang po pa-coordinate kay HR na mag-create ng endorsement sa LOA dashboard..."</em></td></tr>
+              <tr><td>2. Expired</td><td>Client (HR)</td><td><em>"Expired na po yung endorsement niyo. Kindly request your HR to update the validity date..."</em></td></tr>
+              <tr><td>3. Cancelled</td><td>Client (HR)</td><td><em>"Cancelled na po yung endorsement niyo. Please inform your HR to create a new one..."</em></td></tr>
+              <tr><td>4. Major Name Mismatch</td><td>Client (HR)</td><td><em>"Please pa inform lang po si HR niyo po to please correct your name sa endorsement, hindi po kasi matched sa valid ID..."</em></td></tr>
+              <tr><td>5. Wrong Branch</td><td>Client (HR)</td><td><em>"Ang endorsement niyo po ay naka-tag sa ibang branch. Please pa-inform si HR to change the selected branch..."</em></td></tr>
+              <tr><td>6. Unclear Tests/Pkg</td><td>Client (HR)</td><td><em>"Please pa-verify po sa HR niyo po if package po gagawin or yung individual lang po..."</em></td></tr>
+              <tr><td>7. Wrong DOB / Gender</td><td>Staff (Web LIS)</td><td>No need to inform HR — update directly in Web LIS based on valid ID.</td></tr>
+              <tr><td>8. Minor Typo (1–2 letters)</td><td>Staff (Web LIS)</td><td>Proceed with encoding &amp; correct name in Web LIS based on valid ID.</td></tr>
+              <tr><td>9. Status is 'NEW'</td><td>Accommodate</td><td>Accommodate Early/Past visits — <span class="badge badge-red">EXCEPTION</span> <strong>142905 Medgrocer-Accenture PEME:</strong> Do NOT accommodate early visits!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Branches, Lab Tiers &amp; 5S</h3>
+          <ul>
+            <li><strong>Branches:</strong> HPD (76 branches), HPD Plus (Advance/higher prices), Metro Cebu (Capitol Cebu).</li>
+            <li><strong>Primary Lab:</strong> CM, HEMA, SERO | <strong>Secondary:</strong> + CHEM (Las Pi&ntilde;as) | <strong>Tertiary:</strong> + IMMUNO, BACTE, HISTOPATH, ST (D. Tuazon).</li>
+            <li><strong>8 Services:</strong> Clinical Lab, Drug Testing, Imaging (X-Ray, ECG, UTZ + 14 others), Doctor's Clinic (PE Medical / FME Insurance, Pap Smear, PPD/Vaccines, Paternity DNA), Home Service, Mobile On-Site (<code>MISWI</code>), Send In, Send Out.</li>
+            <li><strong>5S:</strong> Sort, Set in Order, Shine, Standardize, Sustain.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Topic 6 &amp; 7: Medical Terms &amp; Test Codes</h3>
+          <ul>
+            <li><strong>Terms:</strong> <code>U/A</code> Urinalysis, <code>F/A</code> Fecalysis, <code>BUA</code> Blood Uric Acid, <code>LMP</code> Last Menstrual Period, <code>UTZ</code> Ultrasound, <code>F/U</code> Follow-up, <code>ADDL</code> Additional, <code>DX</code> Diagnosis, <code>AOG</code> Age of Gestation.</li>
+            <li><strong>Codes:</strong> <code>PAPSM</code> (Routine) / <code>PAPSMO</code> (Inhouse Dr); <code>_S</code> Senior / <code>_W</code> PWD; <code>UA</code> (Manual) / <code>URINUF</code> (Auto) / <code>URINAL</code> (Special); Bacteriology C&amp;S no antibiotics 7d = <code>CLM1V</code> (&lt;5y) / <code>CLM1VA</code> (6+), with antibiotics = <code>CLM1R</code> (&lt;5y) / <code>CLM1RA</code> (6+); Animal = <code>A</code>/<code>C</code>; Pediatric Imaging = <code>P</code>.</li>
           </ul>
         </div>
       </div>
