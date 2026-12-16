@@ -639,6 +639,49 @@ tr:nth-child(even) td {
   font-size: 15px;
 }
 
+.anim-dialogue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bubble-card {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+
+.bubble-card.patient {
+  background: var(--warn-bg);
+  border: 1px solid #edd08c;
+  border-left: 4px solid var(--warn-border);
+}
+
+.bubble-card.staff {
+  background: var(--hp-green-light);
+  border: 1px solid #b5dacb;
+  border-left: 4px solid var(--hp-green);
+}
+
+.bubble-card strong {
+  display: block;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 3px;
+}
+
+.section-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
 @media (max-width: 900px) {
   .app-shell {
     grid-template-columns: 1fr;

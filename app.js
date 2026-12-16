@@ -41,6 +41,36 @@ menuToggleBtn.addEventListener("click", () => {
   sidebar.classList.toggle("open");
 });
 
+const SECTION_ORDER = [
+  { key: "overview", label: "1. Welcoming & Queuing" },
+  { key: "queuing", label: "2. Encoding (Web LIS)" },
+  { key: "cashiering", label: "3. Cashiering & BNC" },
+  { key: "releasing", label: "4. Releasing: Walk-In & HMO" },
+  { key: "encoding", label: "5. Releasing: Corporate & Transmittal" },
+  { key: "websites", label: "6. Websites, Portals & Basics" },
+  { key: "animated", label: "7. Animated Scenarios" },
+  { key: "practice", label: "8. Interactive Drills" }
+];
+
+function buildSectionPager(currentKey) {
+  const idx = SECTION_ORDER.findIndex((s) => s.key === currentKey);
+  if (idx === -1) return "";
+  const prev = idx > 0 ? SECTION_ORDER[idx - 1] : null;
+  const next = idx < SECTION_ORDER.length - 1 ? SECTION_ORDER[idx + 1] : null;
+  return `
+    <div class="section-pager">
+      <div>${prev ? `<button type="button" class="btn btn-secondary pager-btn" data-sec="${prev.key}">&larr; ${escapeHtml(prev.label)}</button>` : ""}</div>
+      <div>${next ? `<button type="button" class="btn btn-primary pager-btn" data-sec="${next.key}">Next: ${escapeHtml(next.label)} &rarr;</button>` : ""}</div>
+    </div>
+  `;
+}
+
+function wirePager() {
+  sectionContainer.querySelectorAll(".pager-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setActiveSection(btn.dataset.sec));
+  });
+}
+
 function renderSection() {
   if (state.animTimer) {
     clearInterval(state.animTimer);
@@ -64,7 +94,9 @@ function renderSection() {
       <p>${sec.heroDesc}</p>
     </div>
     ${sec.html}
+    ${buildSectionPager(state.activeSection)}
   `;
+  wirePager();
 }
 
 function renderAnimatedSection() {
@@ -106,12 +138,23 @@ function renderAnimatedSection() {
         </div>
       </div>
 
-      <p style="margin:6px 0 8px;"><strong>Scenario:</strong> ${escapeHtml(sc.summary)}</p>
+      <p style="margin:6px 0 10px;"><strong>Scenario:</strong> ${escapeHtml(sc.summary)}</p>
+
+      <div class="anim-dialogue-grid">
+        <div class="bubble-card patient">
+          <strong>Client / Patient Says:</strong>
+          <em>"${escapeHtml(step.patientBubble)}"</em>
+        </div>
+        <div class="bubble-card staff">
+          <strong>CCS Staff Responds:</strong>
+          <em>"${escapeHtml(step.staffBubble)}"</em>
+        </div>
+      </div>
 
       <div class="anim-stage">
-        <svg class="anim-svg" viewBox="0 0 780 230" xmlns="http://www.w3.org/2000/svg">
+        <svg class="anim-svg" viewBox="0 0 780 185" xmlns="http://www.w3.org/2000/svg">
           <!-- Floor line -->
-          <line x1="10" y1="185" x2="770" y2="185" stroke="#9eb3ac" stroke-width="3" />
+          <line x1="10" y1="145" x2="770" y2="145" stroke="#9eb3ac" stroke-width="3" />
 
           <!-- 4 Station Desks & Staff Stick Figures -->
           ${[
@@ -125,44 +168,27 @@ function renderAnimatedSection() {
               return `
                 <g>
                   <!-- Staff stick figure behind counter -->
-                  <circle cx="${d.x}" cy="112" r="10" fill="#e7f4ef" stroke="#0b6e4f" stroke-width="2.5" />
-                  <line x1="${d.x}" y1="122" x2="${d.x}" y2="152" stroke="#0b6e4f" stroke-width="2.5" />
-                  <line x1="${d.x}" y1="132" x2="${d.x - 14}" y2="144" stroke="#0b6e4f" stroke-width="2.5" />
-                  <line x1="${d.x}" y1="132" x2="${d.x + 14}" y2="144" stroke="#0b6e4f" stroke-width="2.5" />
+                  <circle cx="${d.x}" cy="72" r="10" fill="#e7f4ef" stroke="#0b6e4f" stroke-width="2.5" />
+                  <line x1="${d.x}" y1="82" x2="${d.x}" y2="112" stroke="#0b6e4f" stroke-width="2.5" />
+                  <line x1="${d.x}" y1="92" x2="${d.x - 14}" y2="104" stroke="#0b6e4f" stroke-width="2.5" />
+                  <line x1="${d.x}" y1="92" x2="${d.x + 14}" y2="104" stroke="#0b6e4f" stroke-width="2.5" />
                   <!-- Counter desk -->
-                  <rect x="${d.x - 36}" y="146" width="72" height="39" rx="4" fill="${isActive ? "#0b6e4f" : "#6c847d"}" />
-                  <text x="${d.x}" y="170" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${d.label}</text>
+                  <rect x="${d.x - 38}" y="106" width="76" height="39" rx="5" fill="${isActive ? "#0b6e4f" : "#6c847d"}" />
+                  <text x="${d.x}" y="130" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${d.label}</text>
                 </g>
               `;
             })
             .join("")}
 
-          <!-- Staff Speech Bubble -->
-          <g transform="translate(${Math.min(Math.max(px - 20, 40), 470)}, 14)">
-            <rect x="0" y="0" width="285" height="44" rx="8" fill="#e7f4ef" stroke="#0b6e4f" stroke-width="1.5" />
-            <text x="10" y="16" font-size="10" font-weight="700" fill="#074e38">CCS STAFF:</text>
-            <text x="10" y="31" font-size="10.5" fill="#182321">${escapeHtml(step.staffBubble.slice(0, 52))}${step.staffBubble.length > 52 ? "..." : ""}</text>
-          </g>
-
           <!-- Walking Patient Stick Figure -->
           <g id="stickPatient" class="stick-patient anim-walk-bob" style="transform: translateX(${px}px);">
-            <!-- Patient Speech Bubble -->
-            <g transform="translate(-85, 62)">
-              <rect x="0" y="0" width="175" height="34" rx="7" fill="#fff8e6" stroke="#d99b26" stroke-width="1.5" />
-              <text x="8" y="14" font-size="9.5" font-weight="700" fill="#744c05">PATIENT:</text>
-              <text x="8" y="26" font-size="9.5" fill="#182321">${escapeHtml(step.patientBubble.slice(0, 32))}${step.patientBubble.length > 32 ? "..." : ""}</text>
-            </g>
-            <!-- Head -->
-            <circle cx="0" cy="116" r="11" fill="#fff" stroke="#182321" stroke-width="2.5" />
-            <!-- Body -->
-            <line x1="0" y1="127" x2="0" y2="158" stroke="#182321" stroke-width="2.5" />
-            <!-- Arms -->
-            <line x1="0" y1="136" x2="-13" y2="148" stroke="#182321" stroke-width="2.5" />
-            <line x1="0" y1="136" x2="15" y2="144" stroke="#182321" stroke-width="2.5" />
-            <!-- Legs -->
-            <line x1="0" y1="158" x2="-10" y2="184" stroke="#182321" stroke-width="2.5" />
-            <line x1="0" y1="158" x2="10" y2="184" stroke="#182321" stroke-width="2.5" />
-            <text x="0" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="#182321">CLIENT</text>
+            <circle cx="0" cy="76" r="11" fill="#fff8e6" stroke="#182321" stroke-width="2.5" />
+            <line x1="0" y1="87" x2="0" y2="118" stroke="#182321" stroke-width="2.5" />
+            <line x1="0" y1="96" x2="-13" y2="108" stroke="#182321" stroke-width="2.5" />
+            <line x1="0" y1="96" x2="15" y2="104" stroke="#182321" stroke-width="2.5" />
+            <line x1="0" y1="118" x2="-10" y2="144" stroke="#182321" stroke-width="2.5" />
+            <line x1="0" y1="118" x2="10" y2="144" stroke="#182321" stroke-width="2.5" />
+            <text x="0" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#182321">CLIENT</text>
           </g>
         </svg>
       </div>
@@ -173,12 +199,12 @@ function renderAnimatedSection() {
 
       <div class="anim-detail-box">
         <h4>${escapeHtml(step.station)} — ${escapeHtml(step.actionTitle)}</h4>
-        <p><strong>Patient says:</strong> <em>"${escapeHtml(step.patientBubble)}"</em></p>
-        <p><strong>Staff responds:</strong> <em>"${escapeHtml(step.staffBubble)}"</em></p>
         <ul>${detailsHtml}</ul>
       </div>
     </div>
+    ${buildSectionPager("animated")}
   `;
+  wirePager();
 
   document.getElementById("animScenarioSelect").addEventListener("change", (e) => {
     state.animScenarioIdx = Number(e.target.value);
@@ -309,7 +335,9 @@ function renderPracticeSection() {
       </div>
       ${cardsHtml}
     </div>
+    ${buildSectionPager("practice")}
   `;
+  wirePager();
 
   document.getElementById("drillFilterSelect").addEventListener("change", (e) => {
     state.drillFilter = e.target.value;

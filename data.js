@@ -489,15 +489,15 @@ const DRILL_ITEMS = [
   {
     id: 2,
     category: "queuing",
-    prompt: "What is the exact Corex GUIDED spiel when an Imaging RadTech instructs a female patient on gowning before a Chest X-ray?",
+    prompt: "Under Corex U.P.P! (Receiving: Queuing), what is the exact GUIDED spiel after generating the patient's Queue Number?",
     options: [
-      "'Papasok sa ating dressing room, paki-remove po ng pang-itaas t-shirt and bra, pakisuot po ng gown. Opening ng gown sa likod po.'",
-      "'Maghubad po kayo diyan sa lobby at isuot ang gown.'",
-      "'Pakihintay na lang po ang queue number sa monitor.'",
-      "'Verify lang po namin ang mobile number at address.'"
+      "'Ito po ang queue number ninyo at lalabas ito sa monitor. Kapag lumabas na po sa monitor, proceed na lang po kayo sa counter number for payment.'",
+      "'Pumunta na lang po kayo sa laboratoryo kahit walang resibo.'",
+      "'Maghintay po kayo ng 3 oras sa labas.'",
+      "'I-email po namin ang queue number bukas.'"
     ],
-    answer: "'Papasok sa ating dressing room, paki-remove po ng pang-itaas t-shirt and bra, pakisuot po ng gown. Opening ng gown sa likod po.'",
-    explanation: "Corex Processing: Imaging (Before procedure) specifies this exact guided spiel."
+    answer: "'Ito po ang queue number ninyo at lalabas ito sa monitor. Kapag lumabas na po sa monitor, proceed na lang po kayo sa counter number for payment.'",
+    explanation: "Corex Receiving: Queuing (Generate queue number) specifies this exact guided spiel + pointing with an open palm."
   },
   {
     id: 3,
@@ -844,5 +844,96 @@ const DRILL_ITEMS = [
     ],
     answer: "1st cut-off: 6:00 AM – 10:00 AM | 2nd cut-off: 10:01 AM – onwards (end of shift)",
     explanation: "Day 3 Page 5: '6AM-10AM for first (1st) cut-off and 10:01AM-onwards at the end of the shift for the second (2nd) cut-off.'"
+  },
+  {
+    id: 29,
+    category: "queuing",
+    prompt: "Under Corex U.P.P! (Encoding & Cashiering), what is the exact STANDARD and GUIDED spiel when calling a patient to your counter?",
+    options: [
+      "'Patient (Queue Number), please proceed to the Customer Service Counter ___.' 'Thank you.' / 'Pwede pong mahiram ang mga forms?... Salamat po!'",
+      "'Hoy, ikaw na ang susunod!'",
+      "'Paki-iwan na lang po ang pera sa mesa.'",
+      "'Tumawag na lang po kayo bukas.'"
+    ],
+    answer: "'Patient (Queue Number), please proceed to the Customer Service Counter ___.' 'Thank you.' / 'Pwede pong mahiram ang mga forms?... Salamat po!'",
+    explanation: "Corex Receiving: Encoding & Cashiering (Call patients) specifies those exact spiels."
+  },
+  {
+    id: 30,
+    category: "websites",
+    prompt: "In the Sales Portal (http://io.hpdlab.com:91/JO/JOVIEW), what 4 items must you check under Customer Service and Encoding Instructions?",
+    options: [
+      "Branch, Source, Mode of Payment, and Mode of Endorsement",
+      "Patient's weight, height, blood type, and age",
+      "Change Fund, Mesh Bag, OR Number, and Counter Number",
+      "Sort, Set in Order, Shine, and Sustain"
+    ],
+    answer: "Branch, Source, Mode of Payment, and Mode of Endorsement",
+    explanation: "Day 2 Page 3: Under Customer Service and Encoding Instructions check: a. Branch, b. Source, c. Mode of Payment, d. Mode of Endorsement."
+  },
+  {
+    id: 31,
+    category: "encoding",
+    prompt: "What are the character limits for Last Name* and First Name* (first + middle name) in Web LIS Patient Registration?",
+    options: [
+      "Last Name: 25 characters | First Name: 23 characters",
+      "Last Name: 15 characters | First Name: 15 characters",
+      "Last Name: 50 characters | First Name: 50 characters",
+      "Unlimited for both"
+    ],
+    answer: "Last Name: 25 characters | First Name: 23 characters",
+    explanation: "Day 1 Page 4: Last Name* is limited to 25 characters; First Name* (first + middle name) is limited to 23 characters."
+  },
+  {
+    id: 32,
+    category: "encoding",
+    prompt: "If a patient's photo is required in Web LIS, how should the CCS handle it — and which patient type is EXEMPTED?",
+    options: [
+      "Inform the patient that their photo will be taken for record purposes (instead of asking permission); Clinical Trial is exempted",
+      "Ask 'Is it okay if I take your photo?' and skip if they hesitate; Senior Citizens are exempted",
+      "Only take photos for Walk-In patients",
+      "Take photos only for Animal specimens"
+    ],
+    answer: "Inform the patient that their photo will be taken for record purposes (instead of asking permission); Clinical Trial is exempted",
+    explanation: "Day 1 Page 4 item 13: Inform the patient instead of asking permission; required for all patient types except Clinical Trial."
+  },
+  {
+    id: 33,
+    category: "cashiering",
+    prompt: "What are the 5 columns a CCS must fill out in the Daily Sales Report Logbook at cut-off?",
+    options: [
+      "Date, CTR# (Counter number), Cash, Collection (with lab number), and Encoder's Name",
+      "PID, PN, OR Number, Source, and Doctor",
+      "Last Name, First Name, Birthdate, Address, and Contact No.",
+      "Sort, Set in Order, Shine, Standardize, and Sustain"
+    ],
+    answer: "Date, CTR# (Counter number), Cash, Collection (with lab number), and Encoder's Name",
+    explanation: "Day 2 Page 6 Tallying Sales table lists Date, CTR#, Cash, Collection (note lab number), and Encoder's Name."
+  },
+  {
+    id: 34,
+    category: "releasing",
+    prompt: "Under Corex U.P.P! (Releasing), what are the exact GUIDED spiels when screening a claimant and checking if they are a representative?",
+    options: [
+      "'For claiming results? May I borrow your receipt please?' / 'Are you claiming the results for someone else? How are you related to patient?'",
+      "'Ibigay niyo lang po ang pangalan niyo at pwede na.'",
+      "'Paki-scan po ang QR code sa pader.'",
+      "'Hindi po kami nagre-release ng results.'"
+    ],
+    answer: "'For claiming results? May I borrow your receipt please?' / 'Are you claiming the results for someone else? How are you related to patient?'",
+    explanation: "Corex Releasing specifies those exact screening and representative questions."
+  },
+  {
+    id: 35,
+    category: "releasing",
+    prompt: "What are the 3 situations where the Results Releasing Logbook is used?",
+    options: [
+      "1. Interbranch results, 2. Patient Search downtime, and 3. Drive-Through results",
+      "1. Cash shortages, 2. Petty cash withdrawals, and 3. Refunds",
+      "1. STAT requests, 2. Animal specimens, and 3. Clinical Trials",
+      "1. Senior IDs, 2. PWD IDs, and 3. Pag-IBIG cards"
+    ],
+    answer: "1. Interbranch results, 2. Patient Search downtime, and 3. Drive-Through results",
+    explanation: "Day 3 Page 4: Use of Results Releasing Logbook = 1. Interbranch results, 2. Patient Search downtime, 3. Drive-Through results."
   }
 ];
