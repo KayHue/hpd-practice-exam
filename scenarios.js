@@ -462,7 +462,7 @@ const ANIMATED_SCENARIOS = [
         actionTitle: "Authorized Rep 4-Document Check",
         details: [
           "Required: (1) OR & OS, (2) Signed Authorization Letter, (3) Patient's Valid ID, (4) Rep's Valid ID.",
-          "If ANY of these is missing -> DO NOT RELEASE (NO)!"
+          "Exact Matrix (Day 3 Page 3): All 4 = YES. Missing 1 doc (3 of 4) = YES (if missing Auth Letter, call patient's contact number to confirm claimant; always remind to bring complete docs next time). Missing 2 or more = NO!"
         ]
       },
       {

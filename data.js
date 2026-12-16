@@ -37,6 +37,12 @@ const SECTIONS = {
             </div>
           </li>
         </ul>
+        <div class="callout">
+          <strong>Corex De-Escalation (When patient avoids confrontation / is very apologetic):</strong><br/>
+          &bull; <em>Be gentle and patient</em> &rarr; Calm tone of voice<br/>
+          &bull; <em>Focus on working together and support</em> &rarr; Gentle touch<br/>
+          &bull; <em>Provide reassurance</em> &rarr; Open, relaxed posture
+        </div>
       </div>
 
       <div class="card">
@@ -45,7 +51,15 @@ const SECTIONS = {
           <li>Open <code>Web LIS &rarr; Reference &rarr; Lab Test Info</code> to check prices, promos, schedules (Daily vs Non-Running Day), Cut-off, and TAT.</li>
           <li><strong>Ask LMP if female doing U/A, F/A, or Gyne:</strong> <em>"Ma'am, kailan po ang first at last day ng last menstruation niyo?"</em> (Collect U/A &amp; F/A <strong>after 3 days of last mens / 4th day</strong>).</li>
           <li><strong>Key Preps:</strong> FBS (8–12h fast, water OK, Gold), Lipid (10–12h fast, Gold), Urinalysis (midstream, Weebag for toddler), Fecalysis (30m mushy / 1h formed), Semen (2–7d abstinence, pre-weighed wide-mouth), Lower UTZ (Full bladder), Upper UTZ (6h NPO), Whole UTZ (Full bladder + 6h NPO).</li>
-          <li><strong>Upselling Packages:</strong> Offer packages if PX has no doctor's request (knows tests or has general concern) OR doctor's request matches a package. <em>Rule:</em> Packages already have a discount (no extra Senior/PWD/Pag-IBIG discount; can combine with promos; HealthCard/HMO discount applies for Diabetes).</li>
+          <li><strong>Upselling Packages (Topic 5):</strong> Offer packages when PX visits: (1) without a doctor's request but knows the specific lab test needed, (2) without a doctor's request but has a general health concern, or (3) with a doctor's request matching an available test package.
+            <div class="callout warn" style="margin-top:6px;">
+              <strong>Package Discount Rules:</strong><br/>
+              &bull; This package already includes a discount.<br/>
+              &bull; It is <strong>NOT</strong> eligible for Senior Citizen, PWD, or Pag-ibig.<br/>
+              &bull; It is <strong>NOT in conjunction with other promos or discounts</strong>.<br/>
+              &bull; Exception: <strong>HealthCard / HMO</strong> discount for patients with Diabetes (PWD).
+            </div>
+          </li>
         </ul>
       </div>
 
@@ -262,18 +276,35 @@ const SECTIONS = {
           <div class="script-quote">"Kukunin na po ang resulta? Tinawag na ba? Ilabas po ba ng resulta? Pakihiram po ng receipt at isang valid ID... Salamat po!"</div>
           <div class="script-quote"><strong>If Representative:</strong> "Are you claiming the results for someone else? How are you related to patient? Kaninong results po ang kukunin ninyo? Kaano-ano po ng patient?"</div>
         </div>
-        <ul>
-          <li><strong>Walk-In Cash (Patient):</strong> OR &amp; Order Slip + 1 Valid ID (parent/guardian for minor).</li>
-          <li><strong>Walk-In Cash (Authorized Rep):</strong> Signed Authorization Letter + 1 Valid ID of Patient + 1 Valid ID of Rep (+ OR/OS). <em>If missing Patient ID or Auth Letter &rarr; <strong>DO NOT RELEASE (NO)</strong>!</em></li>
-          <li><strong>HMO (Patient):</strong> Routing Slip + 1 Valid ID. (<strong>HMO Rep:</strong> Signed Authorization Letter + Routing Slip + 1 Valid ID of PX + 1 Valid ID of Rep).</li>
-          <li>Scan OR/OS/Routing Slip in <strong>Patient Search Program</strong> (search by PID, Name, or Lab No. barcode). Screen by Patient Type, Source, Dispatch info, and Remarks (e.g., <code>HOLD RESULT WITH BALANCE</code>, <code>NEED TO SIGN LOA</code>). Advise claimant to sit (FCFS with priority).</li>
-        </ul>
+        <div class="callout">
+          <strong>Exact Claiming &amp; Authorized Representative Matrix (Day 3 Page 3):</strong><br/>
+          &bull; <strong>Patient Claiming:</strong> Both OR/RS &amp; ID = <strong>YES</strong>. Missing <em>either</em> OR/RS or ID = <strong>YES</strong> (verify Web LIS photo against person OR confirm 2 basic info: full name w/ middle name, birthday, address, procedure). Missing BOTH = <strong>NO</strong>.<br/>
+          &bull; <strong>Authorized Representative:</strong> All 4 docs (OR/RS, PX ID, Rep ID, Auth Letter) = <strong>YES</strong>. Missing 1 doc (3 of 4 present) = <strong>YES</strong> (if missing Auth Letter, call patient's contact number to confirm claimant's identity; always remind to bring complete docs next time). Missing 2 or more docs = <strong>NO</strong>!
+        </div>
       </div>
 
       <div class="card">
         <h3>Step 3: Generate &amp; Print Results (Health Online / Web LIS / PE Walk-In)</h3>
-        <ul>
-          <li><strong>Programs:</strong> <strong>Health Online</strong> (primary for Lab, Imaging, Special Test Tab, Histopath Tab, Microbiology Tab), <strong>Web LIS Releasing Tab</strong> (up to <strong>3 months</strong> from transaction date), <strong>PE Walk-In Program</strong> (<code>NEW ENTRY</code>, <code>FOR PE</code>, <code>PE DONE</code>, <code>W/ ADDL LABNO</code>, <code>FOR EVALUATION</code>, <code>OWN FORM</code>, <code>CENTRALIZED EVAL</code>, <code>HEAD APPROVAL</code>, <code>COMPLETE</code>, <code>PENDING</code>, <code>RE-EVALUATION</code>, <code>CANCELLED</code>).</li>
+        <li><strong>Programs &amp; Department Matrix (Day 3 Page 1):</strong>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Department / Section</th><th>Primary Program</th><th>Secondary Program</th><th>Physical Results</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Imaging</strong></td><td>Health Online / Image Tab</td><td>Imaging Program</td><td>X-Ray, Mammo, CT Scan, ECG, Ultrasound, Special Imaging (Holter, 2D Echo, Stress Test, etc.)</td></tr>
+                <tr><td><strong>Doctor's Clinic</strong></td><td>PE Walk-In Program</td><td>PE Walk-In (for PE)</td><td>Medical Certificate, Fit to Work, FME, Drug Test</td></tr>
+                <tr><td><strong>Drug Test</strong></td><td>Health Online</td><td>Releasing Tab (WebLIS)</td><td>Drug Test</td></tr>
+                <tr><td><strong>Chemistry / Serology / Hema / CM</strong></td><td>Health Online</td><td>Releasing Tab (WebLIS)</td><td>Chem: N/A | Serology: HIV 1 &amp; 2 (FFC) | Hema: PBS, Retic | CM: Stone Analysis</td></tr>
+                <tr><td><strong>Bacteriology / Histopath / Special Tests</strong></td><td>Health Online / Micro / Histopath / Special Test</td><td>Micro / Histopath / Special Test Tab</td><td>Bacte &amp; Special Test: N/A | Histopath: Pap Smear / Smears</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Web LIS – Releasing Tab:</strong> Views/prints most lab results up to <strong>3 months</strong> from transaction date.</li>
+            <li><strong>PE Walk-In Program:</strong> <code>NEW ENTRY</code>, <code>FOR PE</code>, <code>PE DONE</code>, <code>W/ ADDL LABNO</code>, <code>FOR EVALUATION</code>, <code>OWN FORM</code>, <code>CENTRALIZED EVAL</code>, <code>HEAD APPROVAL</code>, <code>COMPLETE</code>, <code>PENDING</code>, <code>RE-EVALUATION</code>, <code>CANCELLED</code>.</li>
+            <li><strong>Printing Rule:</strong> Results are <strong>ONLY printed</strong> if needed for <strong>pick-up</strong> or <strong>dispatch to corporate clients</strong>.</li>
+            <li><strong>FME vs Medical Clearance:</strong> <strong>FME</strong> = insurance transactions only (Inhouse GP/Physicians). <strong>Medical Clearance</strong> = issued by GP or Specialist to clear a patient for employment or surgical procedure.</li>
+          </ul>
+        </li>
           <li><strong>Printing Rules:</strong> Lab / Imaging / Histopath = <code>without header</code> on <strong>HPD Results Form</strong>. COVID Swab = <code>with header</code> on <strong>HPD Results Form strictly w/ PAB Logo</strong> / Bond Paper (Short). Microbiology = Fixed w/ HPD logo &amp; main lab address on <strong>Bond Paper (Short)</strong>. Special Test / PEME / APE = <strong>Bond Paper (Short)</strong>.</li>
           <li><strong>3 Report Types:</strong> Normal, Non-Normal/Abnormal (asterisks/arrows/letters), <strong>Cumulative Report</strong> (5 past results of same test, <strong>single-page tests only</strong>).</li>
           <li><strong>4 Physical Results Walk-In Must Release:</strong> <code>Smears (Pap Smear)</code>, <code>Histopathology</code>, <code>HIV 1 &amp; 2 (with FFC Result)</code>, <code>ECG &amp; Ultrasound (UTZ)</code>.</li>
@@ -431,7 +462,8 @@ const SECTIONS = {
           <h3>Topic 6 &amp; 7: Medical Terms &amp; Test Codes</h3>
           <ul>
             <li><strong>Terms:</strong> <code>U/A</code> Urinalysis, <code>F/A</code> Fecalysis, <code>BUA</code> Blood Uric Acid, <code>LMP</code> Last Menstrual Period, <code>UTZ</code> Ultrasound, <code>F/U</code> Follow-up, <code>ADDL</code> Additional, <code>DX</code> Diagnosis, <code>AOG</code> Age of Gestation.</li>
-            <li><strong>Codes:</strong> <code>PAPSM</code> (Routine) / <code>PAPSMO</code> (Inhouse Dr); <code>_S</code> Senior / <code>_W</code> PWD; <code>UA</code> (Manual) / <code>URINUF</code> (Auto) / <code>URINAL</code> (Special); Bacteriology C&amp;S no antibiotics 7d = <code>CLM1V</code> (&lt;5y) / <code>CLM1VA</code> (6+), with antibiotics = <code>CLM1R</code> (&lt;5y) / <code>CLM1RA</code> (6+); Animal = <code>A</code>/<code>C</code>; Pediatric Imaging = <code>P</code>.</li>
+            <li><strong>Codes (Topic 7):</strong> <code>Qualitative</code> (reactive/non-reactive, +/-, detected/not detected) vs <code>Quantitative</code> (numerical, e.g. FBS, BUA); <code>PAPSM</code> (Routine by Inhouse Dr) / <code>PAPSMO</code> (Reading w/ brought specimen by OB/requesting MD); <code>_S</code> Senior / <code>_W</code> PWD; <code>UA</code> (Manual) / <code>URINUF</code> (Auto) / <code>URINAL</code> (Special: under meds/post-op); Bacteriology C&amp;S no antibiotics 7d = <code>CLM1V</code> (&lt;5y) / <code>CLM1VA</code> (6+), with antibiotics = <code>CLM1R</code> (&lt;5y) / <code>CLM1RA</code> (6+); Animal = <code>A</code> (Urine/Blood) / <code>C</code> (Stool/Sepsis); Imaging = <code>AP</code> (X-Ray body parts), <code>L</code> (Whole Abdomen UTZ); Pediatric = <code>P</code> (<code>ECG12P</code> 15 y/o &amp; below, <code>XRAY AP</code> 7 y/o &amp; below).</li>
+          <li><strong>Test Supply:</strong> Immunology = <code>GOLD, RED</code> | Hema = <code>LAVENDER/EDTA</code> | CM = <code>CLEAN LEAK-PROOF</code> | Drug Test = <code>60ML</code> | Bacteriology = <code>SCREW</code>.</li>
           </ul>
         </div>
       </div>
@@ -472,13 +504,13 @@ const DRILL_ITEMS = [
     category: "queuing",
     prompt: "Which statement is TRUE about Test Packages under Topic 5 (Upselling & Test Packages)?",
     options: [
-      "Packages already include a discount, are NOT eligible for Senior/PWD/Pag-IBIG discounts, CAN combine with promos, and HealthCard discounts apply for Diabetes",
+      "Packages already include a discount, are NOT eligible for Senior/PWD/Pag-ibig, are NOT in conjunction with other promos/discounts, and HealthCard/HMO discount applies for Diabetes (PWD)",
       "Packages always get an extra 20% Senior Citizen discount on top",
       "Packages can only be sold with a doctor's request",
-      "Packages cannot be combined with any promos"
+      "Packages can be combined with any other promos and Senior discounts"
     ],
-    answer: "Packages already include a discount, are NOT eligible for Senior/PWD/Pag-IBIG discounts, CAN combine with promos, and HealthCard discounts apply for Diabetes",
-    explanation: "Day 1 Page 6 Topic 5 explicitly lists those exact 4 rules."
+    answer: "Packages already include a discount, are NOT eligible for Senior/PWD/Pag-ibig, are NOT in conjunction with other promos/discounts, and HealthCard/HMO discount applies for Diabetes (PWD)",
+    explanation: "Day 1 Page 6 Topic 5: Package includes a discount, NOT eligible for Senior/PWD/Pag-ibig, NOT in conjunction with other promos/discounts (Exception: HealthCard/HMO discount for Diabetes PWD)."
   },
   {
     id: 4,
