@@ -85,7 +85,8 @@ const SECTION_ORDER = [
   { key: "animated", label: "7. Animated Scenarios" },
   { key: "practice", label: "8. Interactive Drills" },
   { key: "typing", label: "9. Test Typing & Search" },
-  { key: "doctors", label: "10. Doctors Memorization" }
+  { key: "doctors", label: "10. Doctors Memorization" },
+  { key: "numtyping", label: "11. Number Typing Test" }
 ];
 
 function buildSectionPager(currentKey) {
@@ -126,6 +127,10 @@ function renderSection() {
   }
   if (state.activeSection === "doctors") {
     renderDoctorsSection(sectionContainer, buildSectionPager, wirePager, escapeHtml);
+    return;
+  }
+  if (state.activeSection === "numtyping") {
+    renderNumberTypingSection(sectionContainer, buildSectionPager, wirePager, escapeHtml);
     return;
   }
 
