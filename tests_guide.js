@@ -2,13 +2,30 @@ const TEST_LESSONS = [
   {
     id: 1,
     title: "Lesson 1: The Main Package Ladder (Basic 5 → General Healthcare)",
-    mnemonic: "Each package just ADDS a few new tests to the one before it! Think: Basic 5 → Standard Chem → Routine → Basic Health → General.",
-    notes: [
-      "<strong>Basic 5 / Pre-Employment &amp; Basic APE (₱850):</strong> <code>CBCPLT</code> (blood count), <code>URINAL</code> (urine), <code>FECA</code> (stool), <code>CHEST PA</code> (chest X-ray), <code>PE/FME</code> (physical exam). <em>Trick:</em> <strong>C-U-F-X-P</strong> (\"See You For X-ray &amp; PE\").",
-      "<strong>Standard Chem (₱1,700):</strong> <code>FBS</code> (blood sugar), <code>BUN</code> + <code>CREA</code> (2 kidney tests), <code>UA</code> (uric acid/gout), <code>LIPID</code> (cholesterol &amp; fats), <code>SGPT</code> + <code>SGOT</code> (2 liver tests). <em>Trick:</em> <strong>Sugar, 2 Kidneys, Gout, Fats, 2 Livers</strong>.",
-      "<strong>Routine Check Up (₱3,200):</strong> Standard Chem + <code>CBCPLT</code> (blood) + <code>ALP</code> (liver/bone) + <code>URINAL</code> (urine) + <code>CHEST PA</code> + <code>ECG</code> (heart).",
-      "<strong>Basic Health Check Up (₱7,800):</strong> Routine + <code>SODIUM</code> (Na), <code>POTASSIUM</code> (K), <code>HBA1C</code> (3-month sugar), <code>TCA</code> (calcium), <code>TSH</code> (thyroid) + <code>WAB</code> (Whole Abdomen UTZ). <em>Trick:</em> <strong>\"Na-K-A1c-Ca-TSH + WAB\"</strong>.",
-      "<strong>General Healthcare Program (₱11,350):</strong> Basic Health + <code>CHLORIDE</code> (Cl), <code>ESR</code> (inflammation), <code>TPAG</code> (protein), <code>BILI</code> (bile/liver), <code>GGT</code> (liver/alcohol), <code>CEA</code> (cancer marker), <code>OCCFIT</code> (hidden stool blood)."
+    discussion: `
+      <p>Think of HPD's main check-up packages like a <strong>staircase</strong> — each step up keeps almost everything from the package below it and just adds deeper organ checks:</p>
+      <ul>
+        <li><strong>Step 1 — Basic 5 / Pre-Employment &amp; Basic APE (₱850):</strong> This is the minimum clearance package for job applicants and annual employees. It checks 5 basics: <em>blood</em> (<code>CBCPLT</code>), <em>urine</em> (<code>URINAL</code>), <em>stool</em> (<code>FECA</code>), <em>lungs</em> (<code>CHEST PA</code>), and <em>physical exam</em> (<code>PE/FME</code>).</li>
+        <li><strong>Step 2 — Standard Chem (₱1,700):</strong> Purely blood chemistry (no urine, no stool, no X-ray). It checks the 4 metabolic pillars: <strong>Sugar</strong> (<code>FBS</code>), <strong>Kidneys</strong> (<code>BUN</code>, <code>CREA</code>, <code>UA</code>), <strong>Fats</strong> (<code>LIPID</code>), and <strong>Liver</strong> (<code>SGPT</code>, <code>SGOT</code>).</li>
+        <li><strong>Step 3 — Routine Check Up (₱3,200):</strong> Takes <strong>Standard Chem</strong> and adds <code>CBCPLT</code>, <code>ALP</code> (liver/bone enzyme), <code>URINAL</code>, plus <code>CHEST PA</code> and <code>ECG</code> (heart rhythm).</li>
+        <li><strong>Step 4 — Basic Health Check Up (₱7,800):</strong> Takes <strong>Routine Check Up</strong> and adds <strong>electrolytes</strong> (<code>SODIUM</code>, <code>POTASSIUM</code>), <strong>3-month average sugar</strong> (<code>HBA1C</code> — unlike <code>FBS</code> which only shows today's sugar!), <strong>Calcium</strong> (<code>TCA</code>), <strong>Thyroid</strong> (<code>TSH</code>), and <strong>Whole Abdomen UTZ</strong> (<code>WAB</code>) to look at all abdominal organs.</li>
+        <li><strong>Step 5 — General Healthcare Program (₱11,350):</strong> Takes <strong>Basic Health</strong> and adds deeper liver/inflammation/cancer checks: <code>CHLORIDE</code>, <code>ESR</code> (inflammation), <code>TPAG</code> (total protein/albumin), <code>BILI</code> (bilirubin/jaundice), <code>GGT</code> (liver/alcohol), <code>CEA</code> (colon/general cancer), and <code>OCCFIT</code> (hidden blood in stool).</li>
+      </ul>
+    `,
+    mnemonic: "Basic 5 = C-U-F-X-P (See You For X-ray & PE) | Standard Chem = Sugar, 2 Kidneys, Gout, Fats, 2 Livers | Basic Health adds Na-K-A1c-Ca-TSH + WAB | General adds Cl-E-T-B-G-C-O.",
+    table: [
+      ["FBS", "Blood sugar (today)", "Screens for diabetes (requires 8–12h fasting)"],
+      ["HBA1C", "3-month average sugar", "Shows blood sugar control over the past 2–3 months (no fasting)"],
+      ["BUN & CREA", "Kidney waste markers", "Checks how well kidneys filter waste from blood"],
+      ["UA (Uric Acid)", "Gout / uric acid level", "High levels cause joint pain (gout) or kidney stones"],
+      ["LIPID", "Cholesterol & fats", "Checks heart/stroke risk (Cholesterol, Triglycerides, HDL/LDL/VLDL)"],
+      ["SGPT & SGOT", "Liver enzymes", "Checks for liver inflammation or fatty liver"],
+      ["ALP & GGT", "Liver / bile / bone", "GGT spots bile duct/alcohol stress; ALP checks liver & bones"],
+      ["BILI (B1B2)", "Bilirubin (yellow pigment)", "High levels cause jaundice (yellowing of eyes/skin)"],
+      ["TPAG", "Total Protein & A/G Ratio", "Checks nutrition, liver protein production, and kidney loss"],
+      ["SODIUM / POTASSIUM / CHLORIDE", "Electrolytes (salts)", "Controls hydration, heart rhythm, and nerve/muscle function"],
+      ["ESR", "Inflammation marker", "Rises when there is infection or inflammation in the body"],
+      ["OCCFIT", "Hidden blood in stool", "Screens for colon bleeding or polyps"]
     ],
     quiz: [
       {
@@ -24,25 +41,25 @@ const TEST_LESSONS = [
       },
       {
         id: "l1q2",
-        prompt: "In Standard Chem (₱1,700), which tests check Blood Sugar, Kidneys, and Liver?",
+        prompt: "Why would a doctor order HBA1C on top of FBS?",
         options: [
-          "Sugar: FBS | Kidneys: BUN & CREA | Liver: SGPT & SGOT",
-          "Sugar: TSH | Kidneys: ECG | Liver: CBCPLT",
-          "Sugar: OCCFIT | Kidneys: CEA | Liver: ESR",
-          "Sugar: HBA1C | Kidneys: PSA | Liver: FT4"
+          "FBS only shows today's fasting sugar, while HBA1C shows the 3-month average blood sugar",
+          "HBA1C checks kidney stones",
+          "HBA1C checks thyroid hormones",
+          "HBA1C is an ultrasound of the liver"
         ],
-        answer: "Sugar: FBS | Kidneys: BUN & CREA | Liver: SGPT & SGOT"
+        answer: "FBS only shows today's fasting sugar, while HBA1C shows the 3-month average blood sugar"
       },
       {
         id: "l1q3",
-        prompt: "What is HBA1C used for (added in Basic Health Check Up)?",
+        prompt: "In Standard Chem (₱1,700), which tests check Kidneys and Liver?",
         options: [
-          "3-month average blood sugar",
-          "Thyroid hormone level",
-          "Hidden blood in stool",
-          "Bone calcium level"
+          "Kidneys: BUN & CREA (plus UA) | Liver: SGPT & SGOT",
+          "Kidneys: ECG | Liver: CBCPLT",
+          "Kidneys: OCCFIT | Liver: CEA",
+          "Kidneys: PSA | Liver: FT4"
         ],
-        answer: "3-month average blood sugar"
+        answer: "Kidneys: BUN & CREA (plus UA) | Liver: SGPT & SGOT"
       },
       {
         id: "l1q4",
@@ -60,11 +77,23 @@ const TEST_LESSONS = [
   {
     id: 2,
     title: "Lesson 2: Prime & Executive Healthcare (Male vs Female)",
-    mnemonic: "Prime = General + Thyroid (FT4) + Magnesium (MG). Male adds PSA & PACPT (Prostate)! Executive adds Pancreas (Amylase/Lipase) + Muscle (CK/LDH) + Vit D.",
-    notes: [
-      "<strong>Prime Healthcare Male (₱11,350 Lab):</strong> General Healthcare + <code>FT4</code> (thyroid), <code>MG</code> (magnesium), <code>PSA</code> (prostate cancer), <code>PACPT</code> (prostate ACP). <em>Imaging A:</em> Chest PA, ECG, WAB (₱15,250) | <em>Imaging B:</em> + 2DEcho (₱19,250).",
-      "<strong>Prime Healthcare Female (₱8,250 Lab):</strong> General Healthcare + <code>FT4</code> + <code>MG</code> (NO PSA/PACPT!). <em>Imaging B:</em> + Breast w/ Axilla UTZ | <em>Imaging C:</em> + 2DEcho.",
-      "<strong>Executive Healthcare (Male ₱14,150 / Female ₱12,300):</strong> Prime + <code>Amylase</code> &amp; <code>Lipase</code> (pancreas), <code>CK-TOT</code> &amp; <code>LDH</code> (muscle/heart), <code>Inorganic Phosphorus</code>, <code>CO2</code> (acid-base), <code>Ionized Calcium</code>, <code>Vitamin D</code>."
+    discussion: `
+      <p>Once a patient wants an <strong>Executive / Comprehensive Check-Up</strong>, HPD splits into <strong>Male</strong> and <strong>Female</strong> packages because men and women need different cancer &amp; imaging checks:</p>
+      <ul>
+        <li><strong>Prime Healthcare Male (₱11,350 Lab) vs Female (₱8,250 Lab):</strong> Both start from <em>General Healthcare</em> and add <code>FT4</code> (active thyroid hormone) and <code>MG</code> (magnesium). <strong>Male</strong> adds two prostate cancer checks: <code>PSA</code> and <code>PACPT</code> (Prostatic ACP). <strong>Female</strong> does NOT have prostate tests, and instead offers <em>Breast w/ Axilla UTZ</em> in Imaging B/C!</li>
+        <li><strong>Executive Healthcare (Male ₱14,150 / Female ₱12,300):</strong> This is the top-tier blood panel. On top of Prime, it checks the <strong>Pancreas</strong> (<code>Amylase</code> &amp; <code>Lipase</code>), <strong>Muscle &amp; Heart damage</strong> (<code>CK-TOT</code> &amp; <code>LDH</code>), <strong>Bone/Kidney minerals</strong> (<code>Inorganic Phosphorus</code>, <code>Ionized Calcium</code>, <code>Vitamin D</code>), and <strong>Acid-Base balance</strong> (<code>CO2</code>).</li>
+      </ul>
+    `,
+    mnemonic: "Prime = General + FT4 + MG (Male adds PSA & PACPT). Executive adds Pancreas (Amylase/Lipase) + Muscle (CK-TOT/LDH) + Bone/Acid (Phos, CO2, IonCa, Vit D).",
+    table: [
+      ["FT4", "Free Thyroxine (thyroid)", "Works with TSH to check hyper/hypothyroidism"],
+      ["MG", "Magnesium", "Mineral for heart rhythm, nerves, and muscles"],
+      ["PSA & PACPT", "Prostate markers (Male)", "Screens for prostate enlargement or prostate cancer"],
+      ["Amylase & Lipase", "Pancreas enzymes", "Checks for pancreatitis (pancreas inflammation)"],
+      ["CK-TOT & LDH", "Muscle / tissue enzymes", "Rises when muscle, heart, or body tissue is damaged"],
+      ["Phosphorus & Ionized Ca", "Active bone minerals", "Checks bone health, parathyroid, and kidney mineral balance"],
+      ["CO2", "Bicarbonate / Acid-base", "Checks blood acidity (acidosis/alkalosis)"],
+      ["Vitamin D", "Bone & immune vitamin", "Screens for Vitamin D deficiency"]
     ],
     quiz: [
       {
@@ -82,16 +111,16 @@ const TEST_LESSONS = [
         id: "l2q2",
         prompt: "What are Amylase and Lipase (added in Executive Healthcare) used to check?",
         options: [
-          "Pancreas",
+          "Pancreas (pancreatitis)",
           "Prostate",
           "Thyroid",
           "Urine infection"
         ],
-        answer: "Pancreas"
+        answer: "Pancreas (pancreatitis)"
       },
       {
         id: "l2q3",
-        prompt: "Which two tests in Executive Healthcare check muscle/heart tissue damage?",
+        prompt: "Which two tests in Executive Healthcare check muscle or tissue damage?",
         options: [
           "CK-TOT and LDH",
           "FT4 and TSH",
@@ -105,15 +134,25 @@ const TEST_LESSONS = [
   {
     id: 3,
     title: "Lesson 3: Organ & Condition Packages (Heart, Sugar, Liver, Thyroid, Kidney)",
-    mnemonic: "Short meanings: CKMM/HSCRP = Heart | Microalbumin/GlycoMark = Diabetes | PTPA/FIB-4 = Liver | FT3/FT4/TSH = Thyroid | E-GFR/Micral = Kidney.",
-    notes: [
-      "<strong>Cardiac Healthcare (₱4,750 Lab):</strong> Checks heart risk — adds <code>CKMM</code> (heart/muscle), <code>HSCRP</code> (heart inflammation), <code>Magnesium</code> (+ Imaging: ECG, 2DEcho, Treadmill).",
-      "<strong>Diabetic Healthcare (₱6,100 Lab):</strong> Adds <code>HBA1C</code> (3-mo sugar), <code>Microalbumin/Crea Ratio</code> (early kidney damage from diabetes), <code>GlycoMark (1,5 AG)</code> (2-week sugar spikes).",
-      "<strong>Prediabetic Panel (₱3,150):</strong> <code>Insulin Resistance (HOMA)</code>, <code>HBA1C</code>, <code>OGTT 75g</code> (sugar drink test).",
-      "<strong>Liver Health Check (₱2,200 Lab):</strong> <code>CBCPLT</code>, <code>SGPT</code>, <code>SGOT</code>, <code>ALP</code>, <code>TPAG</code>, <code>BILI</code>, <code>GGT</code>, <code>PTPA</code> (blood clotting) + Hepatobiliary UTZ (₱3,800).",
-      "<strong>Fatty Liver Health Check (₱2,300):</strong> <code>FBS</code>, <code>CBC</code>, <code>Lipid</code>, <code>HBA1C</code>, <code>FIB-4</code> (liver scarring score).",
-      "<strong>Thyroid Health Check (₱2,400 Lab):</strong> All 5 thyroid tests: <code>FT3</code>, <code>FT4</code>, <code>T3</code>, <code>T4</code>, <code>TSH</code> (+ Thyroid UTZ ₱5,200).",
-      "<strong>Renal Healthcare (₱3,600 Lab):</strong> Kidney check — includes <code>E-GFR</code> (kidney filter speed), <code>Urine Microalbumin/Micral</code>, electrolytes, calcium, phosphorus + KUB UTZ (₱4,900)."
+    discussion: `
+      <p>Sometimes a patient doesn't want a full-body executive package — they only want to check <strong>one specific organ or condition</strong> (like their heart, diabetes, liver, thyroid, or kidneys). That's what these targeted packages are for:</p>
+      <ul>
+        <li><strong>Cardiac Healthcare (₱4,750 Lab):</strong> Focuses on heart attack &amp; blood vessel risk using <code>CKMM</code> (heart/muscle enzyme) and <code>HSCRP</code> (blood vessel inflammation).</li>
+        <li><strong>Diabetic Healthcare (₱6,100 Lab) &amp; Prediabetic Panel (₱3,150):</strong> Diabetic checks <code>HBA1C</code>, <code>Microalbumin/Crea Ratio</code> (catches early kidney damage in diabetics), and <code>GlycoMark</code> (2-week sugar spikes). Prediabetic uses <code>Insulin Resistance (HOMA)</code> and <code>OGTT 75g</code> (drinking glucose water to see how the body handles sugar).</li>
+        <li><strong>Liver (₱2,200) &amp; Fatty Liver (₱2,300):</strong> Liver Health includes <code>PTPA</code> (blood clotting — because the liver makes clotting factors!). Fatty Liver includes <code>FIB-4</code> (calculates liver scarring/fibrosis).</li>
+        <li><strong>Thyroid (₱2,400 Lab) &amp; Renal (₱3,600 Lab):</strong> Thyroid checks all 5 thyroid hormones (<code>FT3, FT4, T3, T4, TSH</code>). Renal checks <code>E-GFR</code> (kidney filtering speed) and <code>Urine Microalbumin/Micral</code> (protein leaking in urine).</li>
+      </ul>
+    `,
+    mnemonic: "CKMM/HSCRP = Heart | Microalbumin/GlycoMark = Diabetes | PTPA/FIB-4 = Liver | FT3/FT4/T3/T4/TSH = Thyroid | E-GFR/Micral = Kidney.",
+    table: [
+      ["CKMM", "Muscle / heart enzyme", "Checks heart & skeletal muscle injury"],
+      ["HSCRP", "High-Sensitivity CRP", "Checks blood vessel inflammation (heart risk)"],
+      ["Microalbumin / Micral", "Tiny protein in urine", "Early warning sign of kidney damage (esp. in diabetics)"],
+      ["GlycoMark (1,5 AG)", "2-week sugar spikes", "Shows recent after-meal blood sugar spikes"],
+      ["OGTT (75g) & HOMA", "Sugar drink & Insulin test", "Diagnoses prediabetes and insulin resistance"],
+      ["PTPA", "Prothrombin Time (clotting)", "Checks blood clotting & liver protein function"],
+      ["FIB-4", "Fibrosis-4 score", "Estimates liver scarring in fatty liver"],
+      ["E-GFR", "Kidney filter rate", "Shows how fast/well the kidneys filter blood"]
     ],
     quiz: [
       {
@@ -129,40 +168,48 @@ const TEST_LESSONS = [
       },
       {
         id: "l3q2",
-        prompt: "What is E-GFR (in Renal Healthcare) used for?",
+        prompt: "Why does Diabetic Healthcare include Microalbumin/Crea Ratio?",
         options: [
-          "Measuring how well the kidneys filter blood",
-          "Measuring 3-month blood sugar",
-          "Checking thyroid hormones",
-          "Checking dengue fever"
+          "It catches early kidney damage caused by diabetes",
+          "It checks thyroid hormones",
+          "It checks lung infection",
+          "It checks dengue fever"
         ],
-        answer: "Measuring how well the kidneys filter blood"
+        answer: "It catches early kidney damage caused by diabetes"
       },
       {
         id: "l3q3",
         prompt: "What are CKMM and HSCRP used for in Cardiac Healthcare?",
         options: [
-          "Heart muscle & heart inflammation markers",
+          "Heart muscle & blood vessel inflammation markers",
           "Liver scarring & bile",
           "Stool parasites & ova",
           "Prostate screening"
         ],
-        answer: "Heart muscle & heart inflammation markers"
+        answer: "Heart muscle & blood vessel inflammation markers"
       }
     ]
   },
   {
     id: 4,
-    title: "Lesson 4: Cancer Screening Markers (Super Easy Mnemonic!)",
-    mnemonic: "CEA = Colon | AFP = Liver (A for A-liver/AFP) | CA 19-9 = Pancreas | CA 72-4 = Stomach (GI) | PSA = Prostate | CA 125 = Ovary | CA 15-3 = Breast (1-5-3 looks like 'B'!).",
-    notes: [
-      "<code>CEA</code> = Colon / general cancer marker.",
-      "<code>AFP</code> = Liver cancer marker.",
-      "<code>CA 19-9</code> = Pancreatic cancer marker.",
-      "<code>CA 72-4</code> = GI (Stomach) cancer marker.",
-      "<code>Free PSA w/ Total PSA</code> = Prostate cancer (Male only — ₱9,150 Lab).",
-      "<code>CA 125</code> = Ovarian cancer (Female only).",
-      "<code>CA 15-3</code> = Breast cancer (Female only — ₱10,600 Lab)."
+    title: "Lesson 4: Cancer Screening Markers (Easy Memory Tricks!)",
+    discussion: `
+      <p><strong>Tumor markers</strong> are blood tests that help screen for or monitor specific cancers. Every marker targets a specific organ — memorize them in pairs (Shared vs Male vs Female):</p>
+      <ul>
+        <li><strong>Shared (Both Male &amp; Female):</strong> <code>CEA</code> (Colon/general), <code>AFP</code> (Liver), <code>CA 19-9</code> (Pancreas), <code>CA 72-4</code> (Stomach/GI), plus <code>OCCFIT</code> (hidden blood in stool).</li>
+        <li><strong>Male Cancer Screening (₱9,150 Lab):</strong> Adds <code>Free PSA w/ Total PSA</code> (Prostate).</li>
+        <li><strong>Female Cancer Screening (₱10,600 Lab):</strong> Swaps PSA for <code>CA 125</code> (Ovary) and <code>CA 15-3</code> (Breast).</li>
+      </ul>
+    `,
+    mnemonic: "A-FP = Liver (A-liver) | CA 19-9 = Pancreas | CA 72-4 = Stomach (GI) | CEA = Colon | PSA = Prostate | CA 125 = Ovary | CA 15-3 = Breast (1-5-3 looks like 'B'!).",
+    table: [
+      ["CEA", "Colon / general cancer", "Most common GI/colon tumor marker"],
+      ["AFP", "Liver cancer", "Alpha-fetoprotein — screens for liver cancer"],
+      ["CA 19-9", "Pancreatic cancer", "Screens/monitors pancreas tumors"],
+      ["CA 72-4", "Stomach (GI) cancer", "Screens for gastric/stomach cancer"],
+      ["Free PSA w/ Total PSA", "Prostate cancer (Male)", "Prostate-specific antigen for men"],
+      ["CA 125", "Ovarian cancer (Female)", "Screens/monitors ovarian tumors"],
+      ["CA 15-3", "Breast cancer (Female)", "Monitors breast cancer"]
     ],
     quiz: [
       {
@@ -192,14 +239,24 @@ const TEST_LESSONS = [
   {
     id: 5,
     title: "Lesson 5: Hepa, STD, Anemia, Coagulation, Dengue & Prenatal",
-    mnemonic: "HBsAg = Active Hepa B | A-HBS = Hepa B Immunity | RPR/TP-PA = Syphilis | Retic/Ferritin = Anemia | PTPA/PTT = Clotting | NS1 = Early Dengue.",
-    notes: [
-      "<strong>Hepa ABC Screening (₱2,850):</strong> <code>HBsAg</code> (active Hepa B), <code>A-HBS</code> (Hepa B immunity), <code>A-HBC IgG</code>, <code>A-HAV IgM</code> (active Hepa A), <code>A-HAV IgG</code> (past Hepa A), <code>A-HCV</code> (Hepa C).",
-      "<strong>STD Screening (₱3,000) / Comprehensive STD (₱5,200):</strong> <code>Urinalysis</code>, <code>CBCPLT</code>, <code>HBsAg</code>, <code>A-HCV</code>, <code>RPR</code> &amp; <code>TP-PA</code> (syphilis), <code>HIV 1&amp;2</code>.",
-      "<strong>Anemia Screening (₱2,850):</strong> <code>CBCPLT</code>, <code>Reticulocyte Count</code> (new RBCs), <code>TIBC + Fe</code> (iron), <code>Ferritin</code> (stored iron), <code>PBS</code> (blood smear).",
-      "<strong>Coagulation Panel (₱1,400):</strong> <code>CBCPLT</code>, <code>PTPA</code> &amp; <code>PTT</code> (blood clotting time), <code>PBS</code>.",
-      "<strong>Dengue Screening (₱3,200):</strong> <code>CBCPLT</code> (platelets), <code>Dengue NS1</code> (early Day 1–5), <code>Dengue IgG/IgM</code> (antibodies).",
-      "<strong>Prenatal Package (₱4,850):</strong> <code>FBS</code>, <code>CBCPLT</code>, <code>Urinalysis</code>, <code>HBsAg</code>, <code>RPR</code>, <code>Anti-HBs</code>, <code>HIV 1&amp;2</code>, <code>Blood &amp; Rh Typing</code>, <code>Rubella IgG</code>."
+    discussion: `
+      <p>Finally, here are the <strong>infection, blood, and pregnancy packages</strong> you'll encode often at the counter:</p>
+      <ul>
+        <li><strong>Hepa ABC Screening (₱2,850):</strong> Tells the difference between <em>active infection</em> and <em>immunity/vaccine protection</em>! <code>HBsAg</code> = active Hepa B, while <code>A-HBS</code> = Hepa B immunity. <code>A-HAV IgM</code> = active Hepa A (food/water), while <code>A-HAV IgG</code> = past/immune Hepa A. <code>A-HCV</code> = Hepa C.</li>
+        <li><strong>STD Screening (₱3,000) / Comprehensive STD (₱5,200):</strong> Checks <code>HIV 1&amp;2</code>, <code>HBsAg</code>, <code>A-HCV</code>, and <strong>Syphilis</strong> (<code>RPR</code> &amp; <code>TP-PA</code>). Remember: HIV &amp; Drug Test are strictly confidential on release!</li>
+        <li><strong>Anemia (₱2,850) vs Coagulation (₱1,400):</strong> Anemia checks <em>why</em> blood is low (<code>Reticulocyte</code> = baby RBCs, <code>TIBC + Fe</code> = iron, <code>Ferritin</code> = stored iron, <code>PBS</code> = blood smear under microscope). Coagulation checks <em>clotting</em> (<code>PTPA</code> &amp; <code>PTT</code>).</li>
+        <li><strong>Dengue (₱3,200) &amp; Prenatal (₱4,850):</strong> Dengue pairs <code>CBCPLT</code> (dropping platelets!) with <code>NS1</code> (early Day 1–5) and <code>IgG/IgM</code> (antibodies). Prenatal checks mom's sugar, blood type (<code>Blood &amp; Rh</code>), infections (<code>HBsAg</code>, <code>RPR</code>, <code>HIV</code>), and <code>Rubella IgG</code>.</li>
+      </ul>
+    `,
+    mnemonic: "HBsAg = Active Hepa B | A-HBS = Immune | RPR/TP-PA = Syphilis | Retic/Ferritin = Anemia | PTPA/PTT = Clotting | NS1 = Early Dengue.",
+    table: [
+      ["HBsAg vs A-HBS", "Hepa B infection vs immunity", "HBsAg (+) = infected; A-HBS (+) = protected/vaccinated"],
+      ["A-HAV IgM vs IgG", "Hepa A active vs past", "IgM = active now (also in Household ₱950); IgG = past/immune"],
+      ["RPR & TP-PA", "Syphilis tests", "Screens & confirms Syphilis (STD)"],
+      ["Reticulocyte Count", "New/baby red blood cells", "Shows if bone marrow is making new RBCs"],
+      ["TIBC + Fe & Ferritin", "Iron & stored iron", "Diagnoses iron-deficiency anemia"],
+      ["PTPA & PTT", "Blood clotting times", "Checks bleeding/clotting disorders before surgery"],
+      ["Dengue NS1 vs IgG/IgM", "Early vs antibody dengue", "NS1 catches dengue on Day 1–5; IgG/IgM catches antibodies"]
     ],
     quiz: [
       {
@@ -226,14 +283,14 @@ const TEST_LESSONS = [
       },
       {
         id: "l5q3",
-        prompt: "What are PTPA and PTT (Coagulation Panel, ₱1,400) used for?",
+        prompt: "What is the difference between HBsAg and A-HBS?",
         options: [
-          "Blood clotting time",
-          "Stored iron (Ferritin)",
-          "Prostate cancer",
-          "Urine protein"
+          "HBsAg checks active Hepa B infection; A-HBS checks Hepa B immunity/protection",
+          "HBsAg is for Hepa A; A-HBS is for Hepa C",
+          "Both are cancer markers",
+          "Both are clotting tests"
         ],
-        answer: "Blood clotting time"
+        answer: "HBsAg checks active Hepa B infection; A-HBS checks Hepa B immunity/protection"
       }
     ]
   }
@@ -243,7 +300,17 @@ let lessonQuizAnswers = {};
 
 function renderTestsGuideSection(container, buildSectionPager, wirePager, escapeHtml) {
   const lessonsHtml = TEST_LESSONS.map((lesson) => {
-    const notesHtml = lesson.notes.map((n) => `<li>${n}</li>`).join("");
+    const tableRows = lesson.table
+      .map(
+        ([code, shortMeaning, why]) => `
+        <tr>
+          <td><code>${escapeHtml(code)}</code></td>
+          <td><strong>${escapeHtml(shortMeaning)}</strong></td>
+          <td>${escapeHtml(why)}</td>
+        </tr>
+      `
+      )
+      .join("");
 
     let qCorrect = 0;
     let qChecked = 0;
@@ -288,10 +355,16 @@ function renderTestsGuideSection(container, buildSectionPager, wirePager, escape
     return `
       <div class="card">
         <h3>${escapeHtml(lesson.title)}</h3>
+        <div class="discussion-box">${lesson.discussion}</div>
         <div class="callout ok">
           <strong>Easy Mnemonic:</strong> ${escapeHtml(lesson.mnemonic)}
         </div>
-        <ul>${notesHtml}</ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Test Code</th><th>Short Meaning</th><th>Why It's Ordered</th></tr></thead>
+            <tbody>${tableRows}</tbody>
+          </table>
+        </div>
         <h4 style="margin-top:14px;">Short Exam for Lesson ${lesson.id} ${qChecked > 0 ? `(${qCorrect}/${qChecked})` : ""}</h4>
         ${quizCards}
       </div>
@@ -300,8 +373,8 @@ function renderTestsGuideSection(container, buildSectionPager, wirePager, escape
 
   container.innerHTML = `
     <div class="section-hero">
-      <h2>11. Tests &amp; Packages Mastery (Short Meanings, Mnemonics &amp; Mini-Quizzes)</h2>
-      <p>Every lab test and HPD Plus package explained simply (e.g. <code>FBS = blood sugar</code>), with memory tricks and a short exam after every lesson.</p>
+      <h2>11. Tests &amp; Packages Mastery (Discussion, Mnemonics &amp; Mini-Quizzes)</h2>
+      <p>Understand <strong>why</strong> every test &amp; package is ordered, with short meanings (e.g. <code>FBS = blood sugar</code>), memory tricks, and a mini-exam after each lesson.</p>
     </div>
     ${lessonsHtml}
     ${buildSectionPager("testsguide")}
