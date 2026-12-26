@@ -68,6 +68,13 @@ menuToggleBtn.addEventListener("click", () => {
   sidebar.classList.toggle("open");
 });
 
+const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+if (closeSidebarBtn) {
+  closeSidebarBtn.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+  });
+}
+
 const SECTION_ORDER = [
   { key: "overview", label: "1. Welcoming & Queuing" },
   { key: "queuing", label: "2. Encoding (Web LIS)" },
