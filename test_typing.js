@@ -72,13 +72,48 @@ const HPD_TESTS_CATALOG = [
   { code: "BASIC5", name: "Basic 5 (CBCPLT, URINAL, FECA, CHEST PA, PE/FME)", section: "Package", prep: "Stool + Urine + Chest PA + PE/FME", basePrice: 850, fixedPrice: true }
 ];
 
+const PACKAGE_NOTEPADS = [
+  {
+    id: "basic5",
+    title: "Basic 5 / Pre-Employment & Basic APE (₱850)",
+    codes: ["CBCPLT", "URINAL", "FECA", "CHEST PA", "PE / FME"]
+  },
+  {
+    id: "stdchem",
+    title: "Standard Chem (₱1,700)",
+    codes: ["FBS", "BUN", "CREA", "UA", "LIPID", "SGPT", "SGOT"]
+  },
+  {
+    id: "routine",
+    title: "Routine Check Up (₱3,200)",
+    codes: ["FBS", "BUN", "CREA", "UA", "LIPID", "SGPT", "SGOT", "CBCPLT", "ALP", "URINAL", "CHEST PA", "ECG"]
+  },
+  {
+    id: "basic",
+    title: "Basic Health Check Up (₱7,800)",
+    codes: ["FBS", "BUN", "CREA", "UA", "LIPID", "SGPT", "SGOT", "CBCPLT", "ALP", "URINAL", "SODIUM", "POTASSIUM", "HBA1C", "TCA", "TSH", "CHEST PA", "ECG", "WAB"]
+  },
+  {
+    id: "general",
+    title: "General Healthcare Program (₱11,350)",
+    codes: ["FBS", "BUN", "CREA", "UA", "LIPID", "SGPT", "SGOT", "CBCPLT", "ALP", "URINAL", "SODIUM", "POTASSIUM", "HBA1C", "TCA", "TSH", "CHLORIDE", "ESR", "TPAG", "BILI", "GGT", "CEA", "OCCFIT", "CHEST PA", "ECG", "WAB"]
+  },
+  {
+    id: "primemale",
+    title: "Prime Healthcare Male (₱11,350 Lab)",
+    codes: ["FBS", "BUN", "CREA", "UA", "LIPID", "SGPT", "SGOT", "CBCPLT", "ALP", "URINAL", "SODIUM", "POTASSIUM", "HBA1C", "TCA", "TSH", "CHLORIDE", "ESR", "TPAG", "BILI", "GGT", "CEA", "OCCFIT", "FT4", "MG", "PSA", "PACPT"]
+  }
+];
+
 let typingState = {
   prices: {},
   bill: [],
   challengeIdx: 0,
   challengeScore: 0,
   challengeTotal: 0,
-  challengeFeedback: null
+  challengeFeedback: null,
+  activeNotepadId: null,
+  notepadPos: null
 };
 
 function randomizeTestPrices() {
@@ -189,16 +224,17 @@ function renderTestTypingSection(container, buildSectionPager, wirePager, escape
 
     <div class="card">
       <h3>Quick Reference: Your Handwritten Test Codes (<code>* RATES CODES OF TEST</code>)</h3>
+      <p class="muted" style="margin-bottom:8px;">Click <strong>Pin Notepad</strong> on any package to float a small draggable checklist at the top of your screen while you type!</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Package</th><th>Included Test Codes</th></tr></thead>
+          <thead><tr><th>Package</th><th>Included Test Codes</th><th>Notepad</th></tr></thead>
           <tbody>
-            <tr><td><strong>Basic 5 / Pre-Employment &amp; Basic APE (₱850)</strong></td><td><code>CBCPLT</code>, <code>URINAL</code>, <code>FECA</code>, <code>CHEST PA</code>, <code>PE</code> / <code>FME</code></td></tr>
-            <tr><td><strong>Standard Chem (₱1,700)</strong></td><td><code>FBS</code>, <code>BUN</code>, <code>CREA</code>, <code>UA</code>, <code>LIPID</code>, <code>SGPT</code>, <code>SGOT</code></td></tr>
-            <tr><td><strong>Routine Check Up (₱3,200)</strong></td><td>Standard Chem + <code>CBCPLT</code>, <code>ALP</code>, <code>URINAL</code> + Imaging: <code>CHEST PA</code>, <code>ECG</code></td></tr>
-            <tr><td><strong>Basic Health Check Up (₱7,800)</strong></td><td>Routine Check Up + <code>SODIUM</code>, <code>POTASSIUM</code>, <code>HBA1C</code>, <code>TCA</code>, <code>TSH</code> + Imaging: <code>CHEST PA</code>, <code>ECG</code>, <code>WAB</code></td></tr>
-            <tr><td><strong>General Healthcare Program (₱11,350)</strong></td><td>Basic Health Check Up + <code>CHLORIDE</code>, <code>ESR</code>, <code>TPAG</code>, <code>BILI</code>, <code>GGT</code>, <code>CEA</code>, <code>OCCFIT</code> + Imaging: <code>CHEST PA</code>, <code>ECG</code>, <code>WAB</code></td></tr>
-            <tr><td><strong>Prime Healthcare Male (₱11,350 Lab)</strong></td><td>General Healthcare Program + <code>FT4</code>, <code>MG</code>, <code>PSA</code>, <code>PACPT</code></td></tr>
+            <tr><td><strong>Basic 5 / Pre-Employment &amp; Basic APE (₱850)</strong></td><td><code>CBCPLT</code>, <code>URINAL</code>, <code>FECA</code>, <code>CHEST PA</code>, <code>PE</code> / <code>FME</code></td><td><button type="button" class="btn btn-secondary pin-notepad-btn" data-np="basic5" style="padding:4px 9px;font-size:12px;">Pin Notepad</button></td></tr>
+            <tr><td><strong>Standard Chem (₱1,700)</strong></td><td><code>FBS</code>, <code>BUN</code>, <code>CREA</code>, <code>UA</code>, <code>LIPID</code>, <code>SGPT</code>, <code>SGOT</code></td><td><button type="button" class="btn btn-secondary pin-notepad-btn" data-np="stdchem" style="padding:4px 9px;font-size:12px;">Pin Notepad</button></td></tr>
+            <tr><td><strong>Routine Check Up (₱3,200)</strong></td><td>Standard Chem + <code>CBCPLT</code>, <code>ALP</code>, <code>URINAL</code> + Imaging: <code>CHEST PA</code>, <code>ECG</code></td><td><button type="button" class="btn btn-secondary pin-notepad-btn" data-np="routine" style="padding:4px 9px;font-size:12px;">Pin Notepad</button></td></tr>
+            <tr><td><strong>Basic Health Check Up (₱7,800)</strong></td><td>Routine Check Up + <code>SODIUM</code>, <code>POTASSIUM</code>, <code>HBA1C</code>, <code>TCA</code>, <code>TSH</code> + Imaging: <code>CHEST PA</code>, <code>ECG</code>, <code>WAB</code></td><td><button type="button" class="btn btn-secondary pin-notepad-btn" data-np="basic" style="padding:4px 9px;font-size:12px;">Pin Notepad</button></td></tr>
+            <tr><td><strong>General Healthcare Program (₱11,350)</strong></td><td>Basic Health Check Up + <code>CHLORIDE</code>, <code>ESR</code>, <code>TPAG</code>, <code>BILI</code>, <code>GGT</code>, <code>CEA</code>, <code>OCCFIT</code> + Imaging: <code>CHEST PA</code>, <code>ECG</code>, <code>WAB</code></td><td><button type="button" class="btn btn-secondary pin-notepad-btn" data-np="general" style="padding:4px 9px;font-size:12px;">Pin Notepad</button></td></tr>
+            <tr><td><strong>Prime Healthcare Male (₱11,350 Lab)</strong></td><td>General Healthcare Program + <code>FT4</code>, <code>MG</code>, <code>PSA</code>, <code>PACPT</code></td><td><button type="button" class="btn btn-secondary pin-notepad-btn" data-np="primemale" style="padding:4px 9px;font-size:12px;">Pin Notepad</button></td></tr>
           </tbody>
         </table>
       </div>
@@ -207,6 +243,7 @@ function renderTestTypingSection(container, buildSectionPager, wirePager, escape
     ${buildSectionPager("typing")}
   `;
   wirePager();
+  renderFloatingNotepad(escapeHtml);
 
   const searchInput = document.getElementById("testSearchInput");
   const resultsDiv = document.getElementById("testSearchResults");
@@ -323,5 +360,83 @@ function renderTestTypingSection(container, buildSectionPager, wirePager, escape
     typingState.challengeFeedback = null;
     typingState.challengeIdx = (typingState.challengeIdx + 1) % challengeTargets.length;
     renderTestTypingSection(container, buildSectionPager, wirePager, escapeHtml);
+  });
+
+  container.querySelectorAll(".pin-notepad-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      typingState.activeNotepadId = btn.dataset.np;
+      renderFloatingNotepad(escapeHtml);
+    });
+  });
+}
+
+function renderFloatingNotepad(escapeHtml) {
+  const existing = document.getElementById("floatingNotepad");
+  if (existing) existing.remove();
+
+  if (!typingState.activeNotepadId) return;
+  const np = PACKAGE_NOTEPADS.find((p) => p.id === typingState.activeNotepadId);
+  if (!np) return;
+
+  const el = document.createElement("div");
+  el.id = "floatingNotepad";
+  el.className = "floating-notepad";
+  if (typingState.notepadPos) {
+    el.style.left = typingState.notepadPos.left + "px";
+    el.style.top = typingState.notepadPos.top + "px";
+    el.style.right = "auto";
+  }
+
+  el.innerHTML = `
+    <div id="notepadHeader" class="notepad-header">
+      <span>&#128204; ${escapeHtml(np.title)}</span>
+      <button type="button" id="notepadCloseBtn" class="notepad-close" aria-label="Close notepad">&times;</button>
+    </div>
+    <div class="notepad-body">
+      <div style="font-size:11.5px; color:#744c05;">Drag header to move &bull; Check off as you type:</div>
+      <div class="notepad-codes">
+        ${np.codes
+          .map(
+            (c) => `<label class="notepad-chip"><input type="checkbox" /> <span>${escapeHtml(c)}</span></label>`
+          )
+          .join("")}
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(el);
+
+  document.getElementById("notepadCloseBtn").addEventListener("click", () => {
+    typingState.activeNotepadId = null;
+    el.remove();
+  });
+
+  // Pointer drag (mouse + touch)
+  const header = document.getElementById("notepadHeader");
+  let dragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  header.addEventListener("pointerdown", (e) => {
+    if (e.target.id === "notepadCloseBtn") return;
+    dragging = true;
+    const rect = el.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    header.setPointerCapture(e.pointerId);
+  });
+
+  header.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const left = Math.max(4, Math.min(window.innerWidth - el.offsetWidth - 4, e.clientX - offsetX));
+    const top = Math.max(4, Math.min(window.innerHeight - 60, e.clientY - offsetY));
+    el.style.left = left + "px";
+    el.style.top = top + "px";
+    el.style.right = "auto";
+    typingState.notepadPos = { left, top };
+  });
+
+  header.addEventListener("pointerup", () => {
+    dragging = false;
   });
 }

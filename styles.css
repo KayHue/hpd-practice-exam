@@ -924,3 +924,75 @@ details.detail-box .detail-body {
     font-size: 18px;
   }
 }
+
+/* Floating Draggable Package Notepad */
+.floating-notepad {
+  position: fixed;
+  top: 76px;
+  right: 18px;
+  width: min(330px, 90vw);
+  background: #fffdf2;
+  border: 2px solid #d99b26;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  z-index: 120;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.notepad-header {
+  background: #f5e2a8;
+  color: #5c3d04;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  font-weight: 700;
+}
+
+.notepad-header:active {
+  cursor: grabbing;
+}
+
+.notepad-close {
+  background: rgba(0, 0, 0, 0.08);
+  border: none;
+  border-radius: 5px;
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  color: #5c3d04;
+  flex-shrink: 0;
+}
+
+.notepad-body {
+  padding: 10px 12px 12px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.notepad-codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.notepad-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid #e0c980;
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
