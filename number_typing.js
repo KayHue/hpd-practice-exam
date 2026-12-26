@@ -128,7 +128,7 @@ function renderNumberTypingSection(container, buildSectionPager, wirePager, esca
 
   container.innerHTML = `
     <div class="section-hero">
-      <h2>11. Number Typing Speed &amp; Accuracy Test (Numpad Practice)</h2>
+      <h2>12. Number Typing Speed &amp; Accuracy Test (Numpad Practice)</h2>
       <p>Practice copying random Lab/OR/ID numbers quickly and accurately with a live minutes &amp; seconds timer.</p>
     </div>
 
