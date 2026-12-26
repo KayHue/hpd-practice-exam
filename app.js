@@ -11,6 +11,8 @@ const state = {
 const sidebar = document.getElementById("sidebar");
 const menuToggleBtn = document.getElementById("menuToggleBtn");
 const navItems = document.querySelectorAll(".nav-item");
+const forTrainingSelect = document.getElementById("forTrainingSelect");
+const branchTrainingSelect = document.getElementById("branchTrainingSelect");
 const sectionContainer = document.getElementById("sectionContainer");
 const globalSearch = document.getElementById("globalSearch");
 const searchResultsBanner = document.getElementById("searchResultsBanner");
@@ -23,15 +25,40 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function syncDropdowns(secKey) {
+  if (forTrainingSelect) {
+    const hasFor = Array.from(forTrainingSelect.options).some((o) => o.value === secKey);
+    forTrainingSelect.value = hasFor ? secKey : "";
+  }
+  if (branchTrainingSelect) {
+    const hasBranch = Array.from(branchTrainingSelect.options).some((o) => o.value === secKey);
+    branchTrainingSelect.value = hasBranch ? secKey : "";
+  }
+}
+
 function setActiveSection(secKey) {
+  if (!secKey) return;
   state.activeSection = secKey;
   navItems.forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.section === secKey);
   });
+  syncDropdowns(secKey);
   sidebar.classList.remove("open");
   renderSection();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+if (forTrainingSelect) {
+  forTrainingSelect.addEventListener("change", (e) => {
+    if (e.target.value) setActiveSection(e.target.value);
+  });
+}
+if (branchTrainingSelect) {
+  branchTrainingSelect.addEventListener("change", (e) => {
+    if (e.target.value) setActiveSection(e.target.value);
+  });
+}
+syncDropdowns(state.activeSection);
 
 navItems.forEach((btn) => {
   btn.addEventListener("click", () => setActiveSection(btn.dataset.section));

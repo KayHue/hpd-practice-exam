@@ -588,6 +588,16 @@ tr:nth-child(even) td {
   background: #fff;
 }
 
+.quick-dropdown-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: var(--hp-green-light);
+  border-color: #b5dacb;
+}
+
 .search-banner {
   background: #fff;
   border: 1px solid var(--hp-green);
@@ -848,7 +858,38 @@ details.detail-box .detail-body {
   }
 
   .drill-row,
-  .drill-row-2 {
+  .drill-row-2,
+  .quick-dropdown-bar,
+  .grid-2,
+  .grid-3 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 10px 14px;
+  }
+
+  .topbar-right,
+  .search-box,
+  .search-box input {
+    width: 100%;
+  }
+
+  .brand h1 {
+    font-size: 15px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .section-hero {
+    padding: 15px 16px;
+  }
+
+  .section-hero h2 {
+    font-size: 18px;
   }
 }
