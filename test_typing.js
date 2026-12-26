@@ -68,7 +68,8 @@ const HPD_TESTS_CATALOG = [
   { code: "EXECMALE", name: "Executive Healthcare Male (Lab only)", section: "Package", prep: "10–12 hrs fasting", basePrice: 14150, fixedPrice: true },
   { code: "EXECFEM", name: "Executive Healthcare Female (Lab only)", section: "Package", prep: "10–12 hrs fasting", basePrice: 12300, fixedPrice: true },
   { code: "PRENATAL", name: "Prenatal Package", section: "Package", prep: "8–12 hrs fasting", basePrice: 4850, fixedPrice: true },
-  { code: "PREEMP", name: "Pre-Employment & Basic APE Package", section: "Package", prep: "Stool + Urine + Chest PA", basePrice: 850, fixedPrice: true }
+  { code: "PREEMP", name: "Pre-Employment & Basic APE Package (Basic 5)", section: "Package", prep: "Stool + Urine + Chest PA + PE/FME", basePrice: 850, fixedPrice: true },
+  { code: "BASIC5", name: "Basic 5 (CBCPLT, URINAL, FECA, CHEST PA, PE/FME)", section: "Package", prep: "Stool + Urine + Chest PA + PE/FME", basePrice: 850, fixedPrice: true }
 ];
 
 let typingState = {
@@ -192,6 +193,7 @@ function renderTestTypingSection(container, buildSectionPager, wirePager, escape
         <table>
           <thead><tr><th>Package</th><th>Included Test Codes</th></tr></thead>
           <tbody>
+            <tr><td><strong>Basic 5 / Pre-Employment &amp; Basic APE (₱850)</strong></td><td><code>CBCPLT</code>, <code>URINAL</code>, <code>FECA</code>, <code>CHEST PA</code>, <code>PE</code> / <code>FME</code></td></tr>
             <tr><td><strong>Standard Chem (₱1,700)</strong></td><td><code>FBS</code>, <code>BUN</code>, <code>CREA</code>, <code>UA</code>, <code>LIPID</code>, <code>SGPT</code>, <code>SGOT</code></td></tr>
             <tr><td><strong>Routine Check Up (₱3,200)</strong></td><td>Standard Chem + <code>CBCPLT</code>, <code>ALP</code>, <code>URINAL</code> + Imaging: <code>CHEST PA</code>, <code>ECG</code></td></tr>
             <tr><td><strong>Basic Health Check Up (₱7,800)</strong></td><td>Routine Check Up + <code>SODIUM</code>, <code>POTASSIUM</code>, <code>HBA1C</code>, <code>TCA</code>, <code>TSH</code> + Imaging: <code>CHEST PA</code>, <code>ECG</code>, <code>WAB</code></td></tr>
