@@ -162,6 +162,43 @@ code {
   padding: 4px 8px 6px;
 }
 
+.nav-dropdown {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fafcfb;
+  margin-bottom: 8px;
+}
+
+.nav-dropdown-summary {
+  padding: 10px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--hp-green-dark);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-dropdown-summary::after {
+  content: "▾";
+  font-size: 13px;
+}
+
+.nav-dropdown:not([open]) .nav-dropdown-summary::after {
+  content: "▸";
+}
+
+.nav-dropdown-list {
+  padding: 0 6px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .nav-item {
   display: flex;
   align-items: center;
