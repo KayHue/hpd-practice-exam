@@ -293,6 +293,96 @@ const TEST_LESSONS = [
         answer: "HBsAg checks active Hepa B infection; A-HBS checks Hepa B immunity/protection"
       }
     ]
+  },
+  {
+    id: 6,
+    title: "Lesson 6: Household, Metabolic Panel, Liver Transplant & Executive Cancer",
+    discussion: `
+      <p>These 4 packages appear on your <strong>HPD PLUS-2</strong> and <strong>HPD PLUS-4</strong> sheets and are super easy to remember once you know <em>who</em> they are for:</p>
+      <ul>
+        <li><strong>Household Package (₱950):</strong> Made for household helpers/kasambahay. Checks <code>Fecalysis</code> (stool parasites), <code>A-HAV IgM</code> (food/water Hepa A), <code>HBsAg</code> (Hepa B), and <code>Chest X-Ray PA</code> (TB/lungs), plus optional <code>Drug Test (Meth &amp; THC)</code>.</li>
+        <li><strong>Comprehensive Metabolic Panel (₱3,550):</strong> Purely blood chemistry — checks Sugar (<code>FBS</code>), Kidneys (<code>BUN, CREA, UA</code>), Fats (<code>Lipid</code>), Liver (<code>SGPT, SGOT, ALP, TPAG, B1B2</code>), and Electrolytes + Acid-base (<code>Na, K, Cl, CO2/Bicarbonate, Total Calcium</code>).</li>
+        <li><strong>Liver Transplant Package (₱35,000):</strong> The most complete package at HPD! Combines full blood chemistry, clotting (<code>PT, APTT</code>), urine, stool, AND a massive viral/immunity screen (<code>HBsAg Titer, A-HBS, A-HAV, A-HCV, RPR, CMV, EBV, Varicella, HSV 1&amp;2, Rubeola, Mumps, Rubella</code>) before transplant surgery.</li>
+        <li><strong>Executive Cancer Screening (Male ₱7,650 Lab / Female ₱8,900 Lab):</strong> Standalone tumor-marker packages (or bundled with Executive Healthcare + Imaging A/B/C/D).</li>
+      </ul>
+    `,
+    mnemonic: "Household (₱950) = Food/Lung/Hepa check (Feca, Hepa A, Hepa B, Chest PA) | Metabolic (₱3,550) = Full Chem + Electrolytes + CO2 | Liver Transplant (₱35,000) = Everything + Viral Immunity (CMV, EBV, MMR, Varicella, HSV).",
+    table: [
+      ["Household (₱950)", "Kasambahay / helper screen", "Fecalysis, HBsAg, A-HAV IgM, Chest X-Ray PA (+ optional Drug Test)"],
+      ["Comprehensive Metabolic (₱3,550)", "Full blood chemistry + salts", "Sugar, Kidneys, Lipid, Liver, Calcium, Na/K/Cl, CO2"],
+      ["CMV / EBV IgG & IgM", "Viral infection checks", "Cytomegalovirus & Epstein-Barr Virus (needed before transplant)"],
+      ["Varicella / Rubeola / Mumps / Rubella", "Chickenpox & MMR immunity", "Checks viral immunity before Liver Transplant"],
+      ["HSV 1 & 2 IgG", "Herpes virus antibodies", "Checks past exposure to Herpes Simplex 1 & 2"]
+    ],
+    quiz: [
+      {
+        id: "l6q1",
+        prompt: "What 4 tests are inside the Household Package (₱950)?",
+        options: [
+          "Fecalysis, HBsAg, A-HAV IgM (Hepa-A), and Chest X-Ray PA",
+          "FBS, BUN, CREA, and Lipid Profile",
+          "FT3, FT4, T3, and T4",
+          "CEA, AFP, CA 125, and CA 15-3"
+        ],
+        answer: "Fecalysis, HBsAg, A-HAV IgM (Hepa-A), and Chest X-Ray PA"
+      },
+      {
+        id: "l6q2",
+        prompt: "Which ₱35,000 package includes CMV, EBV, Varicella, HSV 1&2, Rubeola, Mumps, and Rubella?",
+        options: [
+          "Liver Transplant Package",
+          "Household Package",
+          "Standard Chem",
+          "Routine Check Up"
+        ],
+        answer: "Liver Transplant Package"
+      }
+    ]
+  },
+  {
+    id: 7,
+    title: "Lesson 7: All 'Optional' Add-On Tests (Short Meanings)",
+    discussion: `
+      <p>At the bottom of every HPD Plus package box, you'll see an <strong>Optional:</strong> list. Patients often ask what these add-ons mean — here is every single one in plain words:</p>
+    `,
+    mnemonic: "Plac = Artery risk | Liver Fast / FibroScan = Liver fat/scarring | PIVKA-II = Liver cancer | HE4 = Ovary | HPV/CT-NG = STD/Cervical | Troponin = Heart attack | Holter/ABPM = 24h Heart/BP.",
+    table: [
+      ["Plac Test", "Artery inflammation marker", "Checks risk of plaque rupture (heart attack/stroke)"],
+      ["Liver Fast / FibroScan / Elastography", "Liver fat & scarring scan", "Non-invasive check for fatty liver and fibrosis"],
+      ["Food Intolerance Test", "Food sensitivity panel", "Checks which foods cause delayed reactions"],
+      ["PSA Health Index & PIVKA-II", "Advanced Prostate & Liver CA", "More specific cancer markers for prostate (PHI) and liver (PIVKA-II)"],
+      ["HE4 (HE Ovarian)", "Ovarian cancer marker", "Pairs with CA 125 for ovarian cancer screening"],
+      ["HPV Genotyping", "Cervical cancer virus DNA", "Identifies high-risk HPV strains (pairs with Pap Smear)"],
+      ["CT/NG PCR (Swab or Urine)", "Chlamydia & Gonorrhea DNA", "Accurate PCR test for bacterial STDs"],
+      ["Troponin I / T (Quali)", "Heart attack marker", "Checks if heart muscle is currently injured"],
+      ["24 HR Holter & ABPM", "24-hour Heart & BP monitor", "Wearable devices for 24h ECG (Holter) or 24h BP (ABPM)"],
+      ["Cystatin C w/ EGFR & PTH", "Kidney & Parathyroid check", "Sensitive kidney filter test + calcium-regulating hormone"],
+      ["Fibrinogen / Silica Clotting / Vit K1", "Advanced clotting tests", "Deep bleeding/clotting disorder workup"]
+    ],
+    quiz: [
+      {
+        id: "l7q1",
+        prompt: "What are Troponin I / T and 24 HR Holter / ABPM used for?",
+        options: [
+          "Troponin = heart attack marker | Holter = 24h ECG | ABPM = 24h Blood Pressure",
+          "Troponin = liver cancer | Holter = urine | ABPM = stool",
+          "Troponin = thyroid | Holter = bone | ABPM = eye",
+          "All three are STD tests"
+        ],
+        answer: "Troponin = heart attack marker | Holter = 24h ECG | ABPM = 24h Blood Pressure"
+      },
+      {
+        id: "l7q2",
+        prompt: "What do PIVKA-II, HE4, and CT/NG PCR check?",
+        options: [
+          "PIVKA-II = Liver CA | HE4 = Ovarian CA | CT/NG PCR = Chlamydia & Gonorrhea",
+          "PIVKA-II = Dengue | HE4 = Diabetes | CT/NG = Thyroid",
+          "PIVKA-II = Kidney | HE4 = Prostate | CT/NG = Cholesterol",
+          "All three check Vitamin D"
+        ],
+        answer: "PIVKA-II = Liver CA | HE4 = Ovarian CA | CT/NG PCR = Chlamydia & Gonorrhea"
+      }
+    ]
   }
 ];
 
