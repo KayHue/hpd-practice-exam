@@ -49,7 +49,9 @@ const SECTION_ORDER = [
   { key: "encoding", label: "5. Releasing: Corporate & Transmittal" },
   { key: "websites", label: "6. Websites, Portals & Basics" },
   { key: "animated", label: "7. Animated Scenarios" },
-  { key: "practice", label: "8. Interactive Drills" }
+  { key: "practice", label: "8. Interactive Drills" },
+  { key: "typing", label: "9. Test Typing & Search" },
+  { key: "doctors", label: "10. Doctors Memorization" }
 ];
 
 function buildSectionPager(currentKey) {
@@ -82,6 +84,14 @@ function renderSection() {
   }
   if (state.activeSection === "practice") {
     renderPracticeSection();
+    return;
+  }
+  if (state.activeSection === "typing") {
+    renderTestTypingSection(sectionContainer, buildSectionPager, wirePager, escapeHtml);
+    return;
+  }
+  if (state.activeSection === "doctors") {
+    renderDoctorsSection(sectionContainer, buildSectionPager, wirePager, escapeHtml);
     return;
   }
 
