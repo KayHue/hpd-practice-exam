@@ -2,6 +2,13 @@ const TEST_LESSONS = [
   {
     id: 1,
     title: "Lesson 1: The Main Package Ladder (Basic 5 → General Healthcare)",
+    whyPatientsWantIt: [
+      "<strong>Basic 5 (₱850):</strong> Job applicants or employees who just need basic pre-employment/annual clearance (blood, urine, stool, chest X-ray, physical exam).",
+      "<strong>Standard Chem (₱1,700):</strong> Patients who say <em>\"Gusto ko lang magpa-blood chem\"</em> — checking sugar, cholesterol, uric acid (gout), kidneys, and liver without needing X-ray or urine.",
+      "<strong>Routine Check Up (₱3,200):</strong> Walk-ins wanting a starter full check-up that adds CBC, Urinalysis, Chest X-Ray, and ECG (heart).",
+      "<strong>Basic Health Check Up (₱7,800):</strong> Patients wanting a deeper check-up with <strong>3-month sugar (HbA1c)</strong>, <strong>Thyroid (TSH)</strong>, <strong>Electrolytes (Na/K)</strong>, and <strong>Whole Abdomen Ultrasound</strong>.",
+      "<strong>General Healthcare Program (₱11,350):</strong> Adults 35–40+ wanting inflammation (ESR), deeper liver/alcohol (GGT/Bili), protein (TPAG), and colon screening (CEA + stool occult blood)."
+    ],
     discussion: `
       <p>Think of HPD's main check-up packages like a <strong>staircase</strong> — each step up keeps almost everything from the package below it and just adds deeper organ checks:</p>
       <ul>
@@ -77,6 +84,10 @@ const TEST_LESSONS = [
   {
     id: 2,
     title: "Lesson 2: Prime & Executive Healthcare (Male vs Female)",
+    whyPatientsWantIt: [
+      "<strong>Prime Healthcare (Male ₱11,350 / Female ₱8,250):</strong> Men &amp; women 40+ wanting gender-specific screening — men check <strong>prostate (PSA &amp; PACPT)</strong>, women can add <strong>Breast w/ Axilla UTZ</strong>.",
+      "<strong>Executive Healthcare (Male ₱14,150 / Female ₱12,300):</strong> Executives, seniors, or annual VIP check-ups wanting a head-to-toe screen including <strong>Pancreas (Amylase/Lipase)</strong>, <strong>Muscle/Heart (CK-TOT/LDH)</strong>, and <strong>Vitamin D</strong>."
+    ],
     discussion: `
       <p>Once a patient wants an <strong>Executive / Comprehensive Check-Up</strong>, HPD splits into <strong>Male</strong> and <strong>Female</strong> packages because men and women need different cancer &amp; imaging checks:</p>
       <ul>
@@ -134,6 +145,13 @@ const TEST_LESSONS = [
   {
     id: 3,
     title: "Lesson 3: Organ & Condition Packages (Heart, Sugar, Liver, Thyroid, Kidney)",
+    whyPatientsWantIt: [
+      "<strong>Cardiac (₱4,750 Lab):</strong> Chest tightness, high blood pressure, palpitations, or family history of heart attack.",
+      "<strong>Diabetic (₱6,100) / Prediabetic (₱3,150):</strong> Always thirsty/peeing often, sweet cravings, overweight, or monitoring diabetes meds &amp; kidney protection.",
+      "<strong>Liver (₱2,200) / Fatty Liver (₱2,300):</strong> Right-side belly discomfort, drinks alcohol, high cholesterol, or ultrasound showed \"fatty liver\".",
+      "<strong>Thyroid (₱2,400):</strong> Sudden weight gain/loss, hair fall, neck lump (goiter), tremors, or feeling too hot/cold.",
+      "<strong>Renal (₱3,600):</strong> Swollen feet/face, foamy urine, painful urination, kidney stone history, or high blood pressure."
+    ],
     discussion: `
       <p>Sometimes a patient doesn't want a full-body executive package — they only want to check <strong>one specific organ or condition</strong> (like their heart, diabetes, liver, thyroid, or kidneys). That's what these targeted packages are for:</p>
       <ul>
@@ -193,6 +211,11 @@ const TEST_LESSONS = [
   {
     id: 4,
     title: "Lesson 4: Cancer Screening Markers (Easy Memory Tricks!)",
+    whyPatientsWantIt: [
+      "<strong>Why patients ask for these:</strong> Family history of cancer, unexplained weight loss, persistent lumps/pain, or doctor monitoring after cancer treatment.",
+      "<strong>Male (₱9,150 Lab):</strong> Focuses on Colon (<code>CEA</code>), Liver (<code>AFP</code>), Pancreas (<code>CA 19-9</code>), Stomach (<code>CA 72-4</code>), and <strong>Prostate (<code>PSA</code>)</strong>.",
+      "<strong>Female (₱10,600 Lab):</strong> Same GI markers + <strong>Ovary (<code>CA 125</code>)</strong> and <strong>Breast (<code>CA 15-3</code>)</strong>."
+    ],
     discussion: `
       <p><strong>Tumor markers</strong> are blood tests that help screen for or monitor specific cancers. Every marker targets a specific organ — memorize them in pairs (Shared vs Male vs Female):</p>
       <ul>
@@ -239,6 +262,14 @@ const TEST_LESSONS = [
   {
     id: 5,
     title: "Lesson 5: Hepa, STD, Anemia, Coagulation, Dengue & Prenatal",
+    whyPatientsWantIt: [
+      "<strong>Hepa ABC (₱2,850):</strong> Checking if vaccinated/immune to Hepa B, or if yellowing eyes/fatigue is from Hepatitis A, B, or C.",
+      "<strong>STD (₱3,000 / ₱5,200):</strong> Burning urination, unusual discharge, unprotected contact, or pre-marriage/partner screening.",
+      "<strong>Anemia (₱2,850):</strong> Always pale, dizzy, weak, heavy periods, or low hemoglobin on CBC.",
+      "<strong>Coagulation (₱1,400):</strong> Easy bruising, frequent nosebleeds, or <strong>pre-operative clearance before surgery</strong>.",
+      "<strong>Dengue (₱3,200):</strong> High fever for 2–3+ days, body/eye pain, rashes, or checking if platelets are dropping.",
+      "<strong>Prenatal (₱4,850):</strong> Pregnant moms doing routine OB check-up (blood type/Rh, sugar, urine, infections)."
+    ],
     discussion: `
       <p>Finally, here are the <strong>infection, blood, and pregnancy packages</strong> you'll encode often at the counter:</p>
       <ul>
@@ -297,6 +328,11 @@ const TEST_LESSONS = [
   {
     id: 6,
     title: "Lesson 6: Household, Metabolic Panel, Liver Transplant & Executive Cancer",
+    whyPatientsWantIt: [
+      "<strong>Household (₱950):</strong> Employers bringing their kasambahay, nanny, or driver before hiring (checks food-borne Hepa A, stool, Hepa B, and TB on Chest X-ray).",
+      "<strong>Comprehensive Metabolic Panel (₱3,550):</strong> Patients wanting a complete blood chemistry + electrolytes + acid-base check in one draw.",
+      "<strong>Liver Transplant (₱35,000):</strong> Patients scheduled for liver transplant surgery needing full organ, clotting, and viral immunity clearance."
+    ],
     discussion: `
       <p>These 4 packages appear on your <strong>HPD PLUS-2</strong> and <strong>HPD PLUS-4</strong> sheets and are super easy to remember once you know <em>who</em> they are for:</p>
       <ul>
@@ -342,6 +378,9 @@ const TEST_LESSONS = [
   {
     id: 7,
     title: "Lesson 7: All 'Optional' Add-On Tests (Short Meanings)",
+    whyPatientsWantIt: [
+      "<strong>Why doctors/patients add these:</strong> When a standard package needs an extra specialized check — e.g., <code>Troponin</code> for sudden chest pain, <code>Holter/ABPM</code> for intermittent palpitations/BP spikes, <code>FibroScan/Liver Fast</code> for fatty liver, or <code>HPV/CT-NG PCR</code> for OB/STD follow-up."
+    ],
     discussion: `
       <p>At the bottom of every HPD Plus package box, you'll see an <strong>Optional:</strong> list. Patients often ask what these add-ons mean — here is every single one in plain words:</p>
     `,
@@ -442,9 +481,17 @@ function renderTestsGuideSection(container, buildSectionPager, wirePager, escape
       })
       .join("");
 
+    const whyHtml = lesson.whyPatientsWantIt
+      ? `<div class="callout" style="margin:10px 0;">
+           <strong>Why Patients Ask for This (Real Counter Scenarios):</strong>
+           <ul style="margin:6px 0 0;">${lesson.whyPatientsWantIt.map((w) => `<li>${w}</li>`).join("")}</ul>
+         </div>`
+      : "";
+
     return `
       <div class="card">
         <h3>${escapeHtml(lesson.title)}</h3>
+        ${whyHtml}
         <div class="discussion-box">${lesson.discussion}</div>
         <div class="callout ok">
           <strong>Easy Mnemonic:</strong> ${escapeHtml(lesson.mnemonic)}
